@@ -8,7 +8,7 @@ Roguelike 3D de masmorra, fantasia sombria, câmera isométrica em perspectiva. 
 
 - `dist/VeuDasCinzas.html`: arquivo único, abra com dois cliques. Funciona sem internet.
 - `dist/web/`: mesma coisa em arquivos separados, para hospedar (GitHub Pages, por exemplo).
-- **Windows:** baixe o zip em Releases, extraia e abra `Veu das Cinzas.exe`. F11 alterna a tela cheia.
+- **Windows:** o zip pronto passa do limite de arquivo do GitHub, então não fica nesta pasta. Monte com `tools/desktop.py` (abaixo) ou use o zip entregue: extraia tudo e abra `Veu das Cinzas.exe`. F11 alterna a tela cheia.
 
 | Ação | Teclado | Celular |
 |---|---|---|
