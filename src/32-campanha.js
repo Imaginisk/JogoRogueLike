@@ -58,7 +58,7 @@ function preparaP(p,soLook){const c=CP();if(!c)return;const m={},n=k=>temC(k);if
  const gc=goCamp;goCamp=function(l){document.documentElement.classList.remove('lim');gc(l);if(!l&&temC('dorme')){CAMP.h++;campDraw();save()}$('#louco').style.opacity=0};
  const st=step;step=function(dt){st(dt);if(G.st==='play'&&CP()){CP().tempo+=dt;P.dt=(P.dt||0)+dt}}}
 /* ---- a masmorra cresce junto: mais salas, mais corpo, guardiões despertos ---- */
-{const mk=mkEnemy;mkEnemy=function(k,x,z,o={}){const e=mk(k,x,z,o),a=ATO();if(o.def?.boneco)return e;e.hp=e.hpM*=(e.boss?1+.085*a:1+.10*a)*(e.boss&&noOn('couro')?1.25:1);e.dmg*=(1+.055*a)*(noOn('dentes')?1.2:1);return e}}
+{const mk=mkEnemy;mkEnemy=function(k,x,z,o={}){const e=mk(k,x,z,o),a=ATO();if(o.def?.boneco)return e;const n=W.n||0,f=[1.1,1.55,1.8,1.9,1.9][n]??1.9,h=[1.1,1.25,1.35,1.4,1.4][n]??1.4;e.hp=e.hpM*=(e.boss?(1+.13*a)*(n?1.15:1):(1+.13*a)*h)*(e.boss&&noOn('couro')?1.25:1);e.dmg*=(1+.16*a)*f*(noOn('dentes')?1.2:1);return e}}
 /* ---- lembrança do guardião que você já venceu antes: outra recompensa ---- */
 {const bd=bossDead;bossDead=function(e){const bio=W.bio,c=CP(),tinha=temF(bio);bd(e);if(!c||!FRAG[bio])return;c.brasa++;P.br=(P.br||0)+1;saveMeta();later(1.1,()=>toast('Uma brasa de guardião. Odo vai querer ver isso.','#ff9a5a'));if(tinha){const w=W;G.abs=1;const f=()=>{if(W!==w){G.abs=0;return}if(P.st!=='free'||G.st!=='play'||G.pause)return later(.3,f);G.abs=0;UI.boons('O guardião reconhece você',FRAG[bio].n+' já está preso à sua alma. Ele oferece outra coisa.')};later(1.6,f)}}}
 /* ---- fim de uma descida ---- */
