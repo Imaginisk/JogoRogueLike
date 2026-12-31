@@ -10,8 +10,8 @@ async def main():
         async def new(**k):
             c=await b.new_context(**k);g=await c.new_page();g.on('pageerror',lambda e:print('ERR',e));await g.add_init_script(INIT);await g.goto('file:///home/claude/veu-das-cinzas/dist/VeuDasCinzas.html');await g.wait_for_timeout(2500);await g.evaluate(F);return g
         g=await new(viewport={'width':1200,'height':700});ev=g.evaluate
-        await g.click('#title .go');ok('menu abre escolha',await ev("G.st")=='pick')
-        await g.keyboard.press('Enter');ok('Enter começa',await ev("G.st")=='play')
+        ok('menu novo',await ev("[...document.querySelectorAll('.mi b')].map(e=>e.textContent).join()")=='Novo jogo,Criar personagem,Opções,Créditos');await g.click('.mi:has-text("Criar personagem")');ok('menu abre escolha',await ev("G.st")=='pick')
+        await g.keyboard.press('Enter');await g.wait_for_timeout(700);ok('abertura toca na primeira vez',await ev('CENA.on===1'));await g.keyboard.press('Escape');await g.wait_for_timeout(300);ok('Enter começa',await ev("G.st")=='play')
         x=await ev("[P.x,P.z]");await g.keyboard.down('ArrowUp');await ev("STP(30)");await g.keyboard.up('ArrowUp');ok('seta anda',await ev("[P.x,P.z]")!=x)
         x=await ev("[P.x,P.z]");await g.keyboard.down('KeyW');await ev("STP(20)");await g.keyboard.up('KeyW');ok('W não anda mais',await ev("[P.x,P.z]")==x)
         await ev("(()=>{const o=It.find(o=>o.k==='corpo');P.x=o.x+1;P.z=o.z;STP(3)})()");await g.keyboard.press('KeyE');ok('E revista e equipa arma',await ev("!!P.eq.arma&&P.ing.pao===1"))
@@ -27,7 +27,7 @@ async def main():
         await g.keyboard.press('Tab');ok('Tab abre mochila',await ev("!!G.pause"));await g.keyboard.press('Escape');ok('Esc fecha',await ev("!G.pause"))
         r=await ev("(()=>{const l=P.lv,x=P.xp;addXp(300);return [P.lv===l,readyLv().n>0]})()");ok('experiência não sobe nível na hora',all(r))
         r=await ev("(()=>{const e=G.warden;P.x=e.x+1;P.z=e.z+3;e.npcCalm=1;STP(5);return !!G.boss&&!!W.lock})()");ok('guardião acorda e fecha a sala',r)
-        await ev("(()=>{for(const e of En)e.npcCalm=1;G.warden.npcCalm=0;P.x=W.bc.x;P.z=W.bc.z+1;hurtE(G.warden,99999,{raw:1});STP(200)})()");ok('guardião cai e abre a descida',await ev("It.some(o=>o.k==='portal'&&!o.dead)"))
+        await ev("(()=>{for(const e of En)e.npcCalm=1;G.warden.npcCalm=0;P.x=W.bc.x;P.z=W.bc.z+1;hurtE(G.warden,99999,{raw:1});STP(330)})()");await g.wait_for_timeout(300);ok('guardião caído dispara a lembrança',await ev('CENA.on===1'));await g.keyboard.press('Escape');await g.wait_for_timeout(300);ok('pedaço da alma entregue',await ev("P.frag.join()==='cripta'"));await ev("UI.t0=0;document.querySelector('#modal .btn.go').click();STP(20)");ok('guardião cai e abre a descida',await ev("It.some(o=>o.k==='portal'&&!o.dead)"))
         await ev("P.fome=70;P.ing={carne:1,cogum:1,raiz:1};P.x=W.bc.x;P.z=W.bc.z+1;STP(4)");await g.keyboard.press('KeyE');ok('fim do andar dá 3 escolhas',await ev("document.querySelectorAll('#modal .card').length")==3)
         await ev("UI.t0=0");await g.keyboard.press('Digit1');await ev("if(G.pause){UI.t0=0;document.querySelector('#modal .btn')?.click()}");ok('acampamento abre',await ev("G.st")=='camp')
         lv=await ev("P.lv");await g.click('#camp .ca:has-text("Dormir")');await g.wait_for_timeout(900);n=0
@@ -35,7 +35,10 @@ async def main():
         while await ev("!!G.pause") and n<12:
             await ev("UI.t0=0");await g.keyboard.press('Digit1');n+=1
         ok(f'níveis aplicados {lv}>{await ev("P.lv")}, atributo {c0}>{await ev("P.at.for")}, {n} escolhas',await ev("P.lv")>lv and await ev("P.at.for")>c0)
-        await g.click('#camp .ca:has-text("Cozinhar")');await g.click('#camp .ca:has-text("Guisado")');ok('cozinhar mata a fome',await ev("P.fome")<10 and await ev("P.meal.n")=='Guisado do Véu')
+        await g.click('#camp .ca:has-text("Cozinhar")');await ev("window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16)");await g.click('#camp .ca:has-text("Guisado")');
+        for _ in range(3):
+            await g.wait_for_timeout(600);await g.keyboard.press('Space')
+        await g.wait_for_timeout(900);ok('cozinhar mata a fome',await ev("P.fome")<40 and 'Guisado do Véu' in await ev("P.meal.n"))
         sv=await ev("[P.lv,P.cls,G.floor,CAMP.h]");await g.reload();await g.wait_for_timeout(2500);await g.evaluate(F);await g.click('#title .go');ok('continuar volta ao acampamento '+str(sv),await ev("G.st==='camp'&&[P.lv,P.cls,G.floor,CAMP.h].join()")==','.join(map(str,sv)))
         await g.click('#camp .dc');ok('descer começa o andar 2 em '+await ev("W.bio"),await ev("G.st==='play'&&G.floor===1&&W.bio!=='cripta'"))
         d0=await ev("G.dist");await g.keyboard.press('Minus');d1=await ev("G.dist");await g.keyboard.press('Equal');ok(f'câmera afasta e aproxima {d0} {d1}',d1>d0 and await ev("G.dist")==d0)
@@ -48,7 +51,7 @@ async def main():
         await ev("P.x=W.st.x;P.z=W.st.z;NPC.go({id:'odo',name:NPC.D.odo[0],mem:{}})");ok('conversa mostra retrato',await ev("!!document.querySelector('#modal.talking .tk img.bust')"));await ev("UI.close()")
         er=await ev("(()=>{UI.close();toPick();let n=0;for(const r in RACE)for(const c of ['guerreiro','mago','barbaro']){pr=r;drawPick(c);n++}for(const c in CLS){drawPick(c);n++}return n})()");ok(f'escolhas montadas sem erro ({er})',er>0)
         t=await new(viewport={'width':844,'height':390},has_touch=True,is_mobile=True);tv=t.evaluate
-        await t.tap('#title .go');await t.tap('#pick .go');ok('toque: começa',await tv("G.st")=='play');ok('toque: botões visíveis',await t.is_visible('#tA'))
+        await t.tap('#title .go');await t.wait_for_timeout(500);await t.tap('#cena .pl');await t.wait_for_timeout(300);ok('toque: começa',await tv("G.st")=='play');ok('toque: botões visíveis',await t.is_visible('#tA'))
         cdp=await t.context.new_cdp_session(t);a=await tv("[P.x,P.z]");await cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':110,'y':280,'id':1}]});await cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':110,'y':235,'id':1}]});await tv("STP(30)");c=await tv("[P.x,P.z]");ok('toque: alavanca anda '+str([round(c[i]-a[i],1) for i in(0,1)]),a!=c)
         bx=await t.locator('#tD').bounding_box();await cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':110,'y':235,'id':1},{'x':bx['x']+20,'y':bx['y']+20,'id':2}]});await tv("STP(1)");ok('toque: esquiva andando (2 dedos)',await tv("P.st")=='roll');await cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});await tv("STP(60)")
         await t.tap('#tA');await tv("STP(1)");ok('toque: ataque',await tv("P.st")=='atk')

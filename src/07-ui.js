@@ -38,7 +38,7 @@ const muteI=()=>{const b=$('#mMute svg');if(b)b.outerHTML=icon(mute?'volume-x':'
 const mo=$('#modal'),bx=$('#modal .box');let ACT=[];const A=f=>{ACT.push(f);return`data-a="${ACT.length-1}"`};
 bx.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&performance.now()-UI.t0>(UI.can?160:420)){sfx('ui');ACT[+b.dataset.a]()}});
 const modTxt=(m,q=1)=>Object.entries(m||{}).filter(([k])=>MODN[k]).map(([k,v])=>(v>0?'+':'')+Math.round(v*q*10)/10+MODN[k]).join(', ');
-const itTxt=i=>{const q=upM(i),a=[];if(i.dmg)a.push(Math.round(i.dmg*q)+' dano'+(i.mag?`, ${Math.round(i.mag*q)} mágico`:'')+` (${ATR[wAt(i.type)][0]})${(i.vt||1)<.93?', rápida':(i.vt||1)>1.14?', lenta':''}`);const t=modTxt(i.m,q);if(t)a.push(t);if(i.boon)a.push(BOON[i.boon][0]+': '+BOON[i.boon][3]);return a.join(' · ')};
+let itTxt=i=>{const q=upM(i),a=[];if(i.dmg)a.push(Math.round(i.dmg*q)+' dano'+(i.mag?`, ${Math.round(i.mag*q)} mágico`:'')+` (${ATR[wAt(i.type)][0]})${(i.vt||1)<.93?', rápida':(i.vt||1)>1.14?', lenta':''}`);const t=modTxt(i.m,q);if(t)a.push(t);if(i.boon)a.push(BOON[i.boon][0]+': '+BOON[i.boon][3]);return a.join(' · ')};
 const poTh=k=>thImg(thumb('po'+k,()=>kitMesh(POTK[k])),POT[k][1]);
 const itIc=i=>i.slot==='arma'?WPN[i.type].ic:SLOT[i.slot][1],mats=c=>Object.entries(c).map(([k,n])=>`<span style="${(P.mat[k]||0)<n?'opacity:.5':''}">${MAT[k]} <b>${P.mat[k]||0}/${n}</b></span>`).join(''),can=c=>Object.entries(c).every(([k,n])=>(P.mat[k]||0)>=n),pay=c=>{for(const k in c)P.mat[k]-=c[k]};
 const UI={can:1,t0:0,

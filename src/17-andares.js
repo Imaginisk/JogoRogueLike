@@ -16,7 +16,7 @@ function mkLayout(bio,n,r){const B=BIO[bio],rr=(a,b)=>a+r()*(b-a),ri=(a,b)=>Math
  const flow=[[[-1,0],[0,-1]],[[1,0],[0,-1]],[[-1,0],[0,1]]][ri(0,2)],main=ri(...B.rooms)-1+Math.min(2,Math.floor(n/3));let cur=add(null,{k:'inicio'});const path=[cur];for(let i=0;i<main-1;i++){const q=add(cur,{dir:flow});if(q){cur=q;path.push(q)}}
  const boss=add(cur,{big:2,k:'chefe',dir:flow})||(()=>{cur.k='chefe';return cur})();
  const side=(k,p)=>{for(let t=0;t<8;t++){const f=(p||path)[Math.floor(r()*(p||path).length)];if(!f||f.k==='chefe')continue;const q=add(f,{k});if(q)return q}return null};
- side('tesouro');side('fogo',path.slice(Math.floor(path.length/2)));if(n>0)side('mercado');side('npc');const sec=side('segredo');if(r()<.5)side('altar');
+ side('tesouro');if(n>0)side('prova');side('fogo',path.slice(Math.floor(path.length/2)));if(n>0)side('mercado');side('npc');const sec=side('segredo');if(r()<.5)side('altar');
  /* corredores em L; as células do segredo só abrem quando a parede cai */
  const via=new Set(),secret=[];for(const R of rooms.slice().sort((a,b)=>(a.k==='segredo')-(b.k==='segredo'))){const f=R.from;if(!f)continue;const w=R.k==='segredo'?1:B.cor;let i=f.ci,j=f.cj;const cells=[],put=(a,b)=>{for(let x=0;x<w;x++)for(let y=0;y<w;y++)cells.push([a+x,b+y])};const hz=Math.abs(R.ci-f.ci)-f.hw-R.hw>=Math.abs(R.cj-f.cj)-f.hh-R.hh,midI=Math.round((f.ci+Math.sign(R.ci-f.ci)*f.hw+R.ci-Math.sign(R.ci-f.ci)*R.hw)/2),midJ=Math.round((f.cj+Math.sign(R.cj-f.cj)*f.hh+R.cj-Math.sign(R.cj-f.cj)*R.hh)/2);put(i,j);const go=(ti,tj)=>{while(i!==ti){i+=Math.sign(ti-i);put(i,j)}while(j!==tj){j+=Math.sign(tj-j);put(i,j)}};if(hz){go(midI,f.cj);go(midI,R.cj);go(R.ci,R.cj)}else{go(f.ci,midJ);go(R.ci,midJ);go(R.ci,R.cj)}
   for(const[a,b]of cells){const k=ck(a+2000,b+2000);via.add(k);if(!F.has(k)){F.set(k,-1);if(R.k==='segredo')secret.push([a,b])}}}
@@ -135,7 +135,7 @@ function genAndar(n,seed,bio){disposeWorld();INB={};const r=RNG(seed),rr=(a,b)=>
    if(nat)for(let i=0;i<4;i++)dec(R,rp(['rocha0','rocha1','ossos']),0,{s:.8,c:tone(B.pal,.9,1.1)},1);continue}
   if(R.k==='fogo'){taken.push([cx,cz,2]);w.pois.push({x:cx,z:cz,k:'fogo'});continue}
   DECO(R);const f=free(R,1);if(f&&R.k!=='segredo')fogo(f[0],f[1],1.1,24);
-  if(R.k==='inicio')continue;if(R.k==='mercado'||R.k==='npc'||R.k==='altar'){w.pois.push({x:cx,z:cz,k:R.k});taken.push([cx,cz,1.5]);continue}
+  if(R.k==='inicio')continue;if(R.k==='mercado'||R.k==='npc'||R.k==='altar'||R.k==='prova'){w.pois.push({x:cx,z:cz,k:R.k,R});taken.push([cx,cz,1.5]);continue}
   if(R.k==='segredo'||R.k==='tesouro')w.pois.push({x:cx,z:cz,k:R.k});
   if(R.k!=='segredo'){const c=Math.round((R.k==='tesouro'?3:2.2+r()*1.6+Math.min(2,n*.35))*enN);w.pack.push({R,c,el:r()<(cond.el||(n?.14:.05))})}
   for(let i=0;i<Math.round(rr(.2,1.1)*trN);i++){const p=free(R,1.2,0);if(p)trapAt(p[0],p[1])}
