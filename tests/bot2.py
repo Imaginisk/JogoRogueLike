@@ -40,4 +40,4 @@ async def main():
             except Exception as e:print('FALHA',c,str(e)[:700],flush=True)
             await pg.close()
         await b.close()
-asyncio.run(main())
+if __name__=="__main__":asyncio.run(main())

@@ -1,5 +1,5 @@
 import re,base64,glob,os
-N=['00-kit','09-materiais','icons','02-data','03a-render','03b-models','03c-anim','03d-kit','04-world','05-core','06-game','07-ui','10-pack','11-dark','12-actors','13-sala','14-demo','15-tinta','16-criaturas','17-andares','18-acampamento','19-hud','21-bonecos','22-regras','23-arte2d','24-som','20-inicio']
+N=['00-kit','09-materiais','08-amostras','icons','02-data','03a-render','03b-models','03c-anim','03d-kit','04-world','05-core','06-game','07-ui','10-pack','11-dark','12-actors','13-sala','14-demo','15-tinta','16-criaturas','17-andares','18-acampamento','19-hud','21-bonecos','22-regras','23-arte2d','24-som','20-inicio']
 CDN='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'
 h=open('src/01-page.html').read();J={n:open(f'src/{n}.js').read() for n in N}
 three=open('tools/three.min.js').read()
@@ -13,7 +13,7 @@ one=re.sub(r'<link rel="stylesheet"[^>]*>','',one).replace('<style>','<style>'+f
 open('dist/VeuDasCinzas.html','w').write(one)
 # versão online: dados pesados em arquivos próprios
 os.makedirs('dist/web',exist_ok=True)
-heavy=['00-kit','09-materiais']
+heavy=['00-kit','09-materiais','08-amostras']
 for n in heavy:open(f'dist/web/{n[3:]}.js','w').write(J[n])
 web=h+'\n'.join(f'<script src="{n[3:]}.js"></script>' for n in heavy)+'\n'.join('<script>\n'+J[n]+'\n</script>' for n in N if n not in heavy)+'</body></html>'
 open('dist/web/index.html','w').write(web)
