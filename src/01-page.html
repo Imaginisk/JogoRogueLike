@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Véu das Cinzas</title>
-<meta name="claude:search" content="Véu das Cinzas is a playable demo room of a dark fantasy 3D action roguelike, in Portuguese, for desktop and phone browsers. Isometric camera, one crypt lit by torches, fourteen classes, fourteen races, light and heavy attacks, blocking with parry, dodge roll, spells, traps, a chest, a secret alcove, two waves of enemies and a jailer boss. Also: souls-like, dungeon crawler, RPG de masmorra, protótipo.">
+<meta name="claude:search" content="Véu das Cinzas is a dark fantasy 3D action roguelike in Portuguese for desktop and phone browsers. Ink-outlined comic characters on realistic dungeons, five procedural biomes (crypt, swamp, moonlit cemetery, scarlet waste, veiled court), fourteen classes, fourteen races, dodge roll, parry, skills, hunger, fatigue, stress, camping, cooking and levelling up by sleeping. Also: souls-like, dungeon crawler, RPG de masmorra.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
 <style>
@@ -42,9 +42,9 @@ kbd{font:800 13px "Alegreya Sans",sans-serif;background:#ece4cd;color:#161311;bo
 </style>
 <section id="title">
   <h1>Véu das<br>Cinzas</h1>
-  <p>Uma cripta, um carcereiro, nenhuma lembrança. Sala demonstrativa: sobreviva às duas levas e derrube quem guarda a porta.</p>
+  <p>Cinco andares, cada descida com outra ordem, outra luz e outros bichos. Lute, junte comida, acampe entre um andar e outro.</p>
   <div class="row"><span id="load">Acendendo as tochas…</span></div>
-  <div class="kb desk"><kbd>WASD</kbd> andar <kbd>Mouse</kbd> mirar <kbd>Clique</kbd> atacar <kbd>Botão direito</kbd> defender <kbd>Espaço</kbd> esquivar</div>
+  <div class="kb desk"><kbd>Setas</kbd> andar <kbd>Espaço</kbd> rolar <kbd>A</kbd> atacar <kbd>S</kbd> golpe pesado <kbd>D</kbd> defender <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd> habilidades</div>
 </section>
 
 <style>
@@ -142,7 +142,7 @@ kbd{font:800 13px "Alegreya Sans",sans-serif;background:#ece4cd;color:#161311;bo
 #modal .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 #modal .xx{width:44px;height:44px;border:1px solid var(--edge);border-radius:4px;flex:none}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
-.card{text-align:left;padding:14px;background:var(--slab2);border:2px solid var(--c,var(--edge));border-radius:4px;display:block;min-height:74px}
+.card{text-align:left;padding:14px;background:var(--slab2);border:2px solid var(--c,var(--edge));border-radius:4px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;min-height:74px}
 .card:hover,.card:focus-visible{background:#33291f}
 .card svg.i{width:30px;height:30px;color:var(--c,var(--bone))}
 .card b{display:block;font-size:19px;line-height:1.15;margin:4px 0 2px}
@@ -189,6 +189,52 @@ img.th{width:50px;height:50px;object-fit:contain;flex:none;filter:drop-shadow(0 
 @media (pointer:coarse) and (orientation:portrait){#boss{top:128px;width:80vw}#ask{bottom:270px}#toast{top:190px}}
 @media (pointer:coarse) and (max-height:460px){#title h1{font-size:64px}#title p{margin:10px 0 12px;font-size:16px}#pick h2{font-size:38px}#pick .tabs button{min-height:36px;padding:2px 8px;font-size:14px}}
 </style>
+<style>
+/* painel de baixo */
+#dia{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:grid;grid-template-columns:150px auto 150px;column-gap:10px;align-items:end;width:max-content}
+#dia .gl{position:relative;width:150px;height:150px}#dia .gl canvas{width:100%;height:100%;display:block}
+#dia .gl b{position:absolute;left:0;right:0;top:56%;transform:translateY(-50%);text-align:center;font-size:23px;font-weight:800;text-shadow:0 0 3px #000,0 0 3px #000,0 2px 4px #000}
+#dia .mid{display:grid;gap:12px;justify-items:center;padding-bottom:10px}
+#dia .st2{width:100%;height:16px;background:#0b0708;border:3px solid #050304;box-shadow:0 0 0 2px #8a6634;position:relative;clip-path:polygon(9px -5px,calc(100% - 9px) -5px,calc(100% + 5px) 50%,calc(100% - 9px) calc(100% + 5px),9px calc(100% + 5px),-5px 50%)}
+#dia .st2 i{position:absolute;inset:0;background:linear-gradient(#ffd860 0 38%,#d89a24 38% 74%,#8a5a14 74%);transform-origin:center}#dia .st2.low i{background:linear-gradient(#ff9a50 0 38%,#d0501c 38% 74%,#7a2a10 74%)}
+#dia .xp2{grid-column:1/4;height:15px;background:#0b0708;border:3px solid #050304;box-shadow:0 0 0 2px #5c4a30;position:relative;margin-top:2px}
+#dia .xp2 i{position:absolute;inset:0;background:linear-gradient(#c79af0 0 40%,#8a52c8 40%);transform-origin:left}#dia .xp2 u{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#050304 calc(10% - 2px) 10%)}
+#dia .xp2.rd i{background:linear-gradient(#ffe48a 0 40%,#e0a52e 40%)}
+#dia .xp2 span{position:absolute;inset:-6px 0;display:grid;place-items:center;font-size:15px;font-weight:800;line-height:1;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}
+#ctl{position:static;transform:none;gap:8px;align-items:center}
+#ctl button,#mb button{position:relative;pointer-events:auto;background:#17100e;border:3px solid #050304;box-shadow:0 0 0 2px #5c4a30;display:grid;place-items:center;border-radius:2px}
+#ctl button{width:52px;height:52px}#ctl .sk{width:66px;height:66px;border-color:#050304;box-shadow:0 0 0 2px var(--sc,#5c4a30)}#ctl .sk svg{color:var(--sc)}#ctl .off{opacity:1}#ctl .off svg,#ctl .off img{opacity:.35}#ctl button.off{box-shadow:0 0 0 2px #3a2f26}
+#ctl .k{top:auto;bottom:-11px;font-size:14px}
+#mb{display:flex;gap:10px;margin-top:2px}#mb button{width:48px;height:48px;pointer-events:auto}#mb .k{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%)}#mb .new{box-shadow:0 0 0 2px var(--gold)}#mb .cd,#mb .ct,#mb .n{display:none}
+#map{border:4px solid #050304;box-shadow:0 0 0 2px #8a6634}
+#boss{bottom:auto;top:12px;width:min(46vw,700px)}#boss .bar{border:3px solid #050304;box-shadow:0 0 0 2px #8a6634;height:18px}#boss .bar.ps{border:0;box-shadow:none;height:4px;margin-top:5px}
+#ask{bottom:212px;border:3px solid #050304;box-shadow:0 0 0 2px #8a6634;background:#17100e}
+#toast{bottom:auto;top:128px}#ban{top:26%}
+#vit{top:18px}#vit .bar{display:none}
+#luc{gap:9px;margin:8px 0 0 4px}#luc em{font-style:normal;color:#ff9a78}#luc em.ok{color:#a8d88a}
+.nd{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:3px solid #050304;background:radial-gradient(#17100e 0 54%,transparent 56%),conic-gradient(#b89a68 var(--v),#2a201a 0);color:#d8c8a8}.nd.w{background:radial-gradient(#17100e 0 54%,transparent 56%),conic-gradient(#f0a03c var(--v),#2a201a 0);color:#ffc070}.nd.x{background:radial-gradient(#3a0e0a 0 54%,transparent 56%),conic-gradient(#ff4a30 var(--v),#2a201a 0);color:#ff9a80}.nd svg.i{width:19px;height:19px}
+#bXp.rd i.v{background:#ffd860}
+.tch #dia{display:none}.tch #vit .bar{display:block}.tch #vit{left:12px;top:10px;width:46vw}.tch #bXp{height:6px}.tch .nd{width:34px;height:34px}.tch #toast{top:auto;bottom:46%;left:12px}.tch #mb{display:none}.tch #boss{top:auto;bottom:40%;width:80vw}.tch #ask{bottom:36%}.tch #tr{right:10px;top:10px}.tch #map{width:112px;height:112px}
+@media (max-height:640px){#dia{transform:translateX(-50%) scale(.8);transform-origin:bottom}#ask{bottom:172px}}
+@media (max-width:760px) and (min-height:641px){.tch #ask,.tch #boss{bottom:270px}}
+.ks{display:flex;gap:4px}.ks button{width:38px;height:44px;border:2px solid #050304;background:#120d0b;font-weight:800;border-radius:2px}.ks .on{background:var(--gold);color:#161311}
+.card .mt{font-size:14px;color:var(--dim);margin-top:4px}
+/* acampamento */
+#camp{position:fixed;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(7,5,6,.9) 24%,rgba(7,5,6,.5) 46%,transparent 60%)}
+#camp .pn{pointer-events:auto;position:absolute;right:0;top:0;bottom:0;width:min(520px,48vw);overflow-y:auto;padding:28px 32px 24px 10px;scrollbar-width:thin;scrollbar-color:#5c4a30 transparent}
+#camp h2{font-size:58px}#camp h3{font:800 17px "Alegreya Sans",sans-serif;color:var(--gold);margin:14px 0 6px}#camp .lg{margin:4px 0 12px;font-size:18px;color:#dcd2bc}
+#camp .hr{display:flex;align-items:center;gap:4px;font-weight:700;margin-bottom:12px}#camp .hr i{color:#4a3a30}#camp .hr i.on{color:#ff9a3c}#camp .hr svg{width:26px;height:26px}#camp .hr span{margin-left:8px}
+.ms{display:grid;gap:5px}.mt2{display:grid;grid-template-columns:24px 128px 1fr;gap:8px;align-items:center;font-weight:700;font-size:16px}.mt2 i{height:14px;background:#0b0708;border:3px solid #050304;box-shadow:0 0 0 1px #5c4a30;display:block}.mt2 u{display:block;height:100%;background:#b89a68}.mt2.w{color:#ffc070}.mt2.w u{background:#f0a03c}.mt2.x{color:#ff9a80}.mt2.x u{background:#ff4a30}
+#camp .xpn{margin:14px 0 10px;color:var(--dim);font-size:16px}#camp .xpn b{color:#ffd860;font-size:18px}
+#camp .cl{display:grid;gap:7px;margin:8px 0 14px}
+.ca{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:58px;padding:8px 14px 8px 12px;background:#1b1412;border:3px solid #050304;box-shadow:0 0 0 1px #5c4a30;border-radius:2px}.ca:hover{background:#33231b}.ca[disabled]{opacity:.45;cursor:default}
+.ca>svg.i{width:30px;height:30px;color:#ffb060}.ca>div{flex:1}.ca b{display:block;font-size:18px;line-height:1.15}.ca small{display:block;font-size:15px;line-height:1.25;color:#cbbfa8}.ca .ef{color:#a8d88a}.ca em{font-style:normal;font-weight:800;color:#ffb060;white-space:nowrap}
+.ig{display:flex;flex-wrap:wrap;gap:6px}.ig span{display:inline-flex;gap:6px;align-items:center;background:#1b1412;border-left:4px solid var(--c);padding:4px 10px;font-size:15px}.ig svg{color:var(--c)}
+#camp .dc{width:100%}
+@media (max-width:760px),(orientation:portrait){#camp{background:linear-gradient(transparent 24%,rgba(7,5,6,.92) 42%)}#camp .pn{width:100%;top:38%;padding:0 16px 18px}#camp h2{font-size:40px}}
+#fade{position:fixed;inset:0;background:#050304;opacity:0;pointer-events:none;transition:opacity .55s}#fade.on{opacity:1;pointer-events:auto}
+</style>
+<section id="camp" class="hide"></section><div id="fade"></div>
 <div id="touch"></div>
 <div id="modal" class="hide" role="dialog" aria-modal="true"><div class="box"></div></div>
 <script>addEventListener("error",()=>{const l=document.getElementById("load");if(l)l.textContent="Não deu para abrir o jogo aqui. Recarregue ou use um navegador com WebGL."},true)</script>

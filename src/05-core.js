@@ -29,7 +29,7 @@ function recompute(full){const c=CLS[P.cls],m={};const add=o=>{if(o)for(const k 
  for(const b of P.has){const B=BOON[b];add(B[4]);if(B[5])P.proc.push(...B[5])}
  {const R=RACE[P.race];if(R){add(R.m);if(R.pr)P.proc.push(R.pr)}}
  if(P.sub>=0){const s=c.sub[P.sub];add(s[2]);if(P.lv>=7)add(s[2]);if(s[4])P.proc.push(...s[4])}
- for(const b of P.buffs)add(b.m);if(P.aff)add(P.aff.m);
+ for(const b of P.buffs)add(b.m);if(P.aff)add(P.aff.m);add(P.nm);add(P.meal?.m);add(P.prep?.m);
  P.m=m;const g=k=>m[k]||0,A=P.A={};for(const k in ATR)A[k]=P.at[k]+g(k);
  const oh=P.hpM,om=P.mnM;P.hpM=Math.round((62+A.con*7+P.lv*6)*(1+g('hp')/100));P.stM=Math.round(78+A.con*2+A.des*2);P.mnM=Math.round((36+A.int*4+A.car*2+P.lv*2)*(1+g('mana')/100));
  if(full||!oh){P.hp=P.hpM;P.sta=P.stM;P.mn=P.mnM}else{if(P.hpM>oh)P.hp+=P.hpM-oh;P.hp=Math.min(P.hp,P.hpM);if(P.mnM>om)P.mn+=P.mnM-om;P.mn=Math.min(P.mn,P.mnM)}
@@ -53,7 +53,7 @@ function hurtP(d,src,o={}){if(P.st==='dead'||G.st!=='play')return false;
  if(P.guard&&src&&P.inv<=0){const g=guardHit(d,src,o);if(g===true)return false;d=g}
  if(P.inv>0){if(P.st==='roll'&&!P.perf){P.perf=1;G.slow=.35;P.mn=Math.min(P.mnM,P.mn+8);num(P.x,P.y+2.2,P.z,'Esquiva perfeita','#aef0ff');sfx('perf');spark(P.x,P.y+1,P.z,16,0xaef0ff);if(has('relogio'))for(let i=0;i<4;i++)P.cd[i]=Math.max(0,P.cd[i]-2.5)}return false}
  if(has('broquel')&&P.broq<=0){P.broq=11;num(P.x,P.y+2.2,P.z,'Bloqueado','#e6dfc6');spark(P.x,P.y+1,P.z,20,0xe6dfc6);sfx('hit');P.inv=.4;return false}
- d*=rnd(.9,1.1)*100/(100+Math.max(-40,P.arm));d=Math.max(1,Math.round(d));P.hp-=d;P.lastHurt=G.t;num(P.x,P.y+2.1,P.z,d,'#ff7a60');mFin.uniforms.hurt.value=1;G.shake=Math.min(.6,.12+d/P.hpM*1.6);sfx('hurt');spark(P.x,P.y+1.1,P.z,10,0xd03020);stress(d/P.hpM*22);
+ d*=rnd(.9,1.1)*100/(100+Math.max(-40,P.arm));d=Math.max(1,Math.round(d));P.hp-=d;P.lastHurt=G.t;num(P.x,P.y+2.1,P.z,d,'#ff7a60');mFin.uniforms.hurt.value=1;G.shake=Math.min(.6,.12+d/P.hpM*1.6);sfx('hurt');spark(P.x,P.y+1.1,P.z,10,0xd03020);stress(d/P.hpM*30);
  if(src&&!src.dead&&src.e&&P.m.thorn)hurtE(src,d*P.m.thorn/100,{raw:1});if(o.st)pStatus(...o.st);
  if(P.hp<=0){if(has('suspiro')&&!P.flags.suspiro){P.flags.suspiro=1;P.hp=P.hpM*.4;P.inv=2;banner('Último Suspiro','Ainda não.');wave(P.x,P.z,6,0xffffff,.6);return true}P.hp=0;die();return true}
  const heavy=d>P.hpM*.13||o.kb;if(heavy&&!P.bear&&!(P.m.po>=60)&&P.st!=='roll'){P.st='hurt';P.t=0;P.dur=o.kb?.55:.34;P.inv=.5;if(src){const a=Math.atan2(P.x-src.x,P.z-src.z);P.vx=Math.sin(a)*(o.kb||4);P.vz=Math.cos(a)*(o.kb||4)}}return true}
@@ -130,7 +130,7 @@ function dodge(){if(G.st!=='play')return;if(P.st==='roll'||P.st==='dead'||P.st==
  const v=inputDir();if(v.l>.2)P.yaw=v.a;else if(G.lock)P.yaw=Math.atan2(P.x-G.lock.x,P.z-G.lock.z);P.ry=P.yaw;P.rs=10.2*(has('vento')?1.25:1);sfx('roll');spark(P.x,P.y+.1,P.z,6,0x8a8a80,{sp:2,up:1});if(has('passo')){const x=P.x,z=P.z;later(.28,()=>{nova(x,z,3,P.pow*1.1,{col:0xffa050,po:20});sfx('boom')})}}
 
 /* ---- habilidades ---- */
-const skillAt=i=>{const c=CLS[P.cls];return i<3?(P.lv>=[1,2,5][i]?c.sk[i]:null):P.sub>=0?c.sub[P.sub][3]:null};
+let skillAt=i=>{const c=CLS[P.cls];return i<3?(P.lv>=[1,2,5][i]?c.sk[i]:null):P.sub>=0?c.sub[P.sub][3]:null};
 function cast(i){if(G.st!=='play')return;const s=skillAt(i);if(!s||P.st==='dead')return;if(P.cd[i]>0||P.mn<s.c){if(P.mn<s.c&&P.cd[i]<=0)num(P.x,P.y+2.2,P.z,'Sem éter','#5c9bd8');return}if(P.st!=='free'){P.buf='s'+i;P.bufT=.4;return}
  P.mn-=s.c;P.cd[i]=s.cd*P.cdr;P.cdM=P.cdM||[];P.cdM[i]=P.cd[i];P.st='cast';P.t=0;P.dur=.42;P.did=0;P.sk=s;P.an=s.fx[0].k==='nova'||s.fx[0].k==='buff'||s.fx[0].k==='sum'?'roar':s.fx[0].k==='cone'?'slR':'cast';P.wf=.4;const t=target(18);if(t)P.yaw=Math.atan2(t.x-P.x,t.z-P.z);sfx('cast')}
 function runSkill(s,eco){const t=target(18),aim=()=>t&&alive(t)?t:{x:P.x+Math.sin(P.yaw)*6,z:P.z+Math.cos(P.yaw)*6};for(const f of s.fx)runFx(f,aim(),t);if(!eco&&has('ecoarc')&&Math.random()<.3){later(.35,()=>{num(P.x,P.y+2.4,P.z,'Eco','#c987e8');runSkill(s,1)})}}
@@ -191,7 +191,7 @@ function updE(e,dt){
  let tg=P,td=dP;const hid=P.buffs.some(b=>b.id==='oculto');if(P.st==='dead')td=99;for(const a of Al){const d=hyp(a.x-e.x,a.z-e.z)+(hid?-20:1.5);if(d<td){td=d;tg=a}}if(hid&&tg===P)td=99;e.tg=tg;td=hyp(tg.x-e.x,tg.z-e.z);const ta=Math.atan2(tg.x-e.x,tg.z-e.z);
  if(stop&&e.st!=='stun')an={m:e.stt.stun?'stun':'idle',sp:0};
  else if(e.st==='stun'){an={m:'stun',sp:0};if(e.t>e.dur){e.st='chase';e.cd=.4}}
- else if(e.st==='idle'){if(e.wt===undefined||e.t>e.wt){e.t=0;e.wt=rnd(2,5);e.wa=Math.random()<.55?null:Math.atan2(e.hx+rnd(-5,5)-e.x,e.hz+rnd(-5,5)-e.z)}if(e.wa!=null){e.yaw+=adiff(e.yaw,e.wa)*Math.min(1,dt*4);sp=e.spd*.35}if(dP<(hid?3:11.5)&&P.st!=='dead'&&!e.boss){aggro(e)}}
+ else if(e.st==='idle'){if(e.wt===undefined||e.t>e.wt){e.t=0;e.wt=rnd(2,5);e.wa=Math.random()<.55?null:Math.atan2(e.hx+rnd(-5,5)-e.x,e.hz+rnd(-5,5)-e.z)}if(e.wa!=null){e.yaw+=adiff(e.yaw,e.wa)*Math.min(1,dt*4);sp=e.spd*.35}if(dP<(hid?3:11.5)&&P.st!=='dead'&&!e.boss&&(!W.grid||pathD(e)<8)){aggro(e)}}
  else if(e.st==='atk'){const a=e.act;if(!a)e.st='chase';else{a.t+=dt*(slow<1&&slow>.1?slow:1);const A=a.A,p=a.t/a.wu;
   if(!a.did){if(p<.62&&A.k!=='leap'&&A.k!=='charge'||A.k==='charge'&&p<.5){e.yaw+=adiff(e.yaw,ta)*Math.min(1,dt*(e.boss?4:5));if(a.w&&A.k==='arc')tilt(a.w.g,e.x,e.z,e.yaw);if(a.w&&A.k==='circ'&&A.off){const o=A.off*(e.boss?1:e.sc);a.px=e.x+Math.sin(e.yaw)*o;a.pz=e.z+Math.cos(e.yaw)*o;tilt(a.w.g,a.px,a.pz,0)}if(a.w&&A.k==='charge')tilt(a.w.g,e.x,e.z,e.yaw)}
    if(a.tele&&p>.45){a.tele=0;spark(e.x,e.y+1,e.z,30,0xa8e8f0);const b=tg.yaw??0,bx=tg.x-Math.sin(b)*(A.r-.4),bz=tg.z-Math.cos(b)*(A.r-.4);e.x=bx;e.z=bz;collide(e,e.r);e.yaw=Math.atan2(tg.x-e.x,tg.z-e.z);spark(e.x,gy(e.x,e.z)+1,e.z,30,0xa8e8f0);a.w=warn('arc',e.x,e.z,e.yaw,A.r+.4,A.arc)}
@@ -203,8 +203,8 @@ function updE(e,dt){
   if(e.act){const a2=e.act;an={m:'atk',p:a2.did?.5+.5*clamp((a2.t-a2.wu)/A.rec,0,1):.49*clamp(a2.t/a2.wu,0,1),an:A.an,wf:.49,sp:0}}else an={m:'idle',sp:0}}}
  else{ /* perseguir */e.cd-=dt;e.yaw+=adiff(e.yaw,ta)*Math.min(1,dt*(e.boss?5:7));const D=e.D,rn=ATK[D.atk[0]].rng,busy=En.filter(q=>q.act&&!q.dead&&!q.boss).length,can=e.boss||busy<(W.n>2?3:2);
   if(!e.boss&&!e.minion&&(hyp(e.x-e.hx,e.z-e.hz)>30&&td>9||td>34)){e.st='idle';e.hx=e.x;e.hz=e.z}
-  if(e.cd<=0&&can&&slow>.1){let pool=D.atk.concat(e.enr?D.p2:[]).filter(k=>{const A=ATK[k],m=A.rng*(A.k==='arc'&&!e.boss?e.sc:1);if(A.k==='call'&&En.filter(q=>q.minion&&alive(q)).length>2)return false;return td<m*(A.k==='arc'||A.k==='circ'?.92:1)+tg.r&&!(A.k==='leap'&&!A.fast&&td<4)&&!(A.k==='charge'&&td<5)});if(e.boss&&pool.length>1)pool=pool.filter(k=>k!==e.last);if(pool.length){const k=pick(pool);e.last=k;startAct(e,k)}}
-  if(e.st==='chase'){let a=ta,go=0;if(D.keep){if(td>D.keep+2)go=1;else if(td<D.keep-4){a=ta+PI;go=.7}else{a=ta+PI/2*(e.ph||(e.ph=Math.random()<.5?1:-1));go=.45}}else if(td>rn*.75+tg.r)go=1;else if(!can||e.cd>.3){a=ta+PI/2*(e.ph||(e.ph=Math.random()<.5?1:-1))+(td<1.6?.9*(e.ph):0);go=.35}
+  if(e.cd<=0&&can&&slow>.1&&(!W.grid||los(e.x,e.z,tg.x,tg.z))){let pool=D.atk.concat(e.enr?D.p2:[]).filter(k=>{const A=ATK[k],m=A.rng*(A.k==='arc'&&!e.boss?e.sc:1);if(A.k==='call'&&En.filter(q=>q.minion&&alive(q)).length>2)return false;return td<m*(A.k==='arc'||A.k==='circ'?.92:1)+tg.r&&!(A.k==='leap'&&!A.fast&&td<4)&&!(A.k==='charge'&&td<5)});if(e.boss&&pool.length>1)pool=pool.filter(k=>k!==e.last);if(pool.length){const k=pick(pool);e.last=k;startAct(e,k)}}
+  if(e.st==='chase'){let a=W.grid?navA(e,ta,tg):ta,go=0;if(D.keep){if(td>D.keep+2)go=1;else if(td<D.keep-4){a=ta+PI;go=.7}else{a=ta+PI/2*(e.ph||(e.ph=Math.random()<.5?1:-1));go=.45}}else if(td>rn*.75+tg.r)go=1;else if(!can||e.cd>.3){a=ta+PI/2*(e.ph||(e.ph=Math.random()<.5?1:-1))+(td<1.6?.9*(e.ph):0);go=.35}
    if(go){sp=e.spd*go*slow;e.x+=Math.sin(a)*sp*dt;e.z+=Math.cos(a)*sp*dt;if(e.stk===undefined)e.stk=0;const mv=hyp(e.x-(e.ox||0),e.z-(e.oz||0));if(go===1&&mv<sp*dt*.25)e.stk+=dt;else e.stk=Math.max(0,e.stk-dt*.5);if(e.stk>.25){const b=ta+1.3*(e.ph||(e.ph=1));e.x+=Math.sin(b)*sp*dt*1.4;e.z+=Math.cos(b)*sp*dt*1.4;if(e.stk>1.2){e.ph*=-1;e.stk=0}}}}}
  if(e.st==='idle'&&sp){e.x+=Math.sin(e.yaw)*sp*dt;e.z+=Math.cos(e.yaw)*sp*dt}
  e.ox=e.x;e.oz=e.z;for(const q of En)if(q!==e&&alive(q)&&!q.asleep){const dx=e.x-q.x,dz=e.z-q.z,m=e.r+q.r+.15,d2=dx*dx+dz*dz;if(d2<m*m&&d2>1e-5){const d=Math.sqrt(d2),k=(m-d)*.5*(q.boss?1.6:1);if(!e.boss){e.x+=dx/d*k;e.z+=dz/d*k}}}

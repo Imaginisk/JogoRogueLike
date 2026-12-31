@@ -22,9 +22,13 @@ function darkMat(o={}){const m=new T.MeshStandardMaterial({vertexColors:true,sid
  sk=mat3(skinMatrix);
  #endif
  #ifdef USE_INSTANCING
- sk=mat3(instanceMatrix);
+ sk=mat3(1.);
  #endif
- vTB=normalMatrix*sk;vLP=position;vLN=normal;vKd=kd>.5?kd-1.:(mt>.5&&mt<1.5?0.:4.);}`).replace('#include <project_vertex>','#include <project_vertex>\nvW=(inverse(viewMatrix)*mvPosition).xyz;');
+ vTB=normalMatrix*sk;vLP=position;vLN=normal;
+ #ifdef USE_INSTANCING
+ vLP=(instanceMatrix*vec4(position,1.)).xyz;vLN=normalize(mat3(instanceMatrix)*normal);
+ #endif
+vKd=kd>.5?kd-1.:(mt>.5&&mt<1.5?0.:4.);}`).replace('#include <project_vertex>','#include <project_vertex>\nvW=(inverse(viewMatrix)*mvPosition).xyz;');
  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
  precision highp sampler2DArray;uniform sampler2DArray uTC,uTN;uniform sampler2D uTG,uTR;uniform vec3 uRim,uPV;uniform vec4 uHole;varying vec3 vLP,vLN,vW;flat varying float vKd;varying mat3 vTB;vec3 gN;float gR,gM,gE;`)
  .replace('#include <color_fragment>',`#include <color_fragment>
@@ -66,23 +70,28 @@ float Z(vec2 u){float q=texture2D(d,u).r;return near*far/(far-q*(far-near));}vec
 void main(){vec3 p=V(vUv);if(-p.z>far*.9){gl_FragColor=vec4(1.);return;}vec3 r=V(vUv+vec2(px.x,0.)),l=V(vUv-vec2(px.x,0.)),u=V(vUv+vec2(0.,px.y)),w=V(vUv-vec2(0.,px.y));vec3 dx=abs(r.z-p.z)<abs(p.z-l.z)?r-p:p-l,dy=abs(u.z-p.z)<abs(p.z-w.z)?u-p:p-w;vec3 n=normalize(cross(dx,dy));
  float o=0.,a=ig(gl_FragCoord.xy)*6.283;for(int i=0;i<12;i++){float k=(float(i)+.5)/12.,R=mix(.06,.85,k*k);a+=2.39996;vec2 s=vUv+vec2(cos(a),sin(a))*R/(-p.z)/tn*.5;vec3 e=V(s)-p;float dd=length(e);o+=max(0.,dot(n,e/dd)-.12)*smoothstep(1.3,.15,dd);}
  gl_FragColor=vec4(clamp(1.-o/12.*2.3,0.,1.),0.,0.,1.);}`,{d:{value:null},px:{value:new T.Vector2()},tn:{value:new T.Vector2()},near:{value:.1},far:{value:100}});
-const mEnd=FM(`varying vec2 vUv;uniform sampler2D t,bl,d,ao;uniform vec2 px,tn;uniform float near,far,tm,hurt,sat,ex,aoK,low;${NOI}
+const mEnd=FM(`varying vec2 vUv;uniform sampler2D t,bl,d,ao;uniform vec2 px,tn;uniform float near,far,tm,hurt,sat,ex,aoK,low,olR;uniform sampler2D mk;uniform vec3 shT,hlT;${NOI}
 float Z(vec2 u){float q=texture2D(d,u).r;return near*far/(far-q*(far-near));}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ig(i*7.),ig((i+vec2(1.,0.))*7.),f.x),mix(ig((i+vec2(0.,1.))*7.),ig((i+1.)*7.),f.x),f.y);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){vec2 q=vUv-.5;float r2=dot(q,q);vec2 ca=q*(r2*.003+hurt*.004);vec4 b0=texture2D(t,vUv);vec3 c=vec3(texture2D(t,vUv+ca).r,b0.g,texture2D(t,vUv-ca).b);
- float z=Z(vUv);if(aoK>0.){float A=0.,W=0.;for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++){vec2 u=vUv+(vec2(float(i),float(j))-.5)*px*2.;float w=1./(.02+abs(Z(u)-z));A+=texture2D(ao,u).r*w;W+=w;}A/=W;float L0=dot(c,vec3(.33));c*=mix(1.,mix(A,1.,smoothstep(1.2,3.5,L0)),aoK);}
- /* curvatura: quina gasta clareia, fresta escurece */vec2 w=px*clamp(16./z,.8,2.);float zl=Z(vUv-vec2(w.x,0.)),zr=Z(vUv+vec2(w.x,0.)),zu=Z(vUv+vec2(0.,w.y)),zd=Z(vUv-vec2(0.,w.y));float cv=(zl+zr+zu+zd-4.*z)/(z*w.y*tn.y*2.);cv=sign(cv)*max(0.,abs(cv)-.42);float okk=step(abs(zl+zr-2.*z)+abs(zu+zd-2.*z),.35);c*=1.+clamp(cv*.5,-.32,.42)*okk*(1.-low);
- c+=texture2D(bl,vUv).rgb*.55;c*=ex;c=aces(c);float L=dot(c,vec3(.299,.587,.114));c=mix(vec3(L),c,sat);c=mix(c*vec3(.86,.96,1.12),c*vec3(1.06,1.,.9),smoothstep(.02,.42,L));c=pow(c,vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.34);
+ float z=Z(vUv);vec4 M=texture2D(mk,vUv);bool vis=M.a>0.&&M.a<z+.14;if(aoK>0.&&!vis){float A=0.,W=0.;for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++){vec2 u=vUv+(vec2(float(i),float(j))-.5)*px*2.;float w=1./(.02+abs(Z(u)-z));A+=texture2D(ao,u).r*w;W+=w;}A/=W;float L0=dot(c,vec3(.33));c*=mix(1.,mix(A,1.,smoothstep(1.2,3.5,L0)),aoK);}
+ /* curvatura: quina gasta clareia, fresta escurece */vec2 w=px*clamp(16./z,.8,2.);float zl=Z(vUv-vec2(w.x,0.)),zr=Z(vUv+vec2(w.x,0.)),zu=Z(vUv+vec2(0.,w.y)),zd=Z(vUv-vec2(0.,w.y));float cv=(zl+zr+zu+zd-4.*z)/(z*w.y*tn.y*2.);cv=sign(cv)*max(0.,abs(cv)-.42);float okk=vis?0.:step(abs(zl+zr-2.*z)+abs(zu+zd-2.*z),.35);c*=1.+clamp(cv*.5,-.32,.42)*okk*(1.-low);
+ c+=texture2D(bl,vUv).rgb*.55;c*=ex;c=aces(c);float L=dot(c,vec3(.299,.587,.114));c=mix(vec3(L),c,vis?.98:sat);if(!vis)c=mix(c*shT,c*hlT,smoothstep(.02,.42,L));c=pow(c,vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.34);
+ /* contorno a pincel nos personagens */
+ {float w=.75+.6*vn(vUv/px/9.),ol=0.,cn=0.;for(int i=0;i<12;i++){float a=float(i)*.5236;vec2 u=vUv+vec2(cos(a),sin(a))*px*olR*w*(i%2==0?1.:.55);vec4 n=texture2D(mk,u);if(n.a>0.&&n.a<Z(u)+.16&&(!vis||M.a-n.a>.2))ol+=1.;}
+ if(vis){vec3 na=texture2D(mk,vUv+vec2(px.x,px.y)*olR*.34).rgb-.5,nb=texture2D(mk,vUv-vec2(px.x,px.y)*olR*.34).rgb-.5,nc=texture2D(mk,vUv+vec2(px.x,-px.y)*olR*.34).rgb-.5,nd=texture2D(mk,vUv-vec2(px.x,-px.y)*olR*.34).rgb-.5;cn=max(smoothstep(.55,.05,dot(normalize(na),normalize(nb))),smoothstep(.55,.05,dot(normalize(nc),normalize(nd))));}
+ c=mix(c,vec3(.018,.012,.022),max(smoothstep(.5,3.2,ol),cn*.8));}
  c*=1.-smoothstep(.12,.58,r2)*.8;c.r+=hurt*r2*.32;c+=(ig(gl_FragCoord.xy+fract(tm*7.)*60.)-.5)*.03;gl_FragColor=vec4(c,1.);}`,
-{t:{value:null},bl:{value:null},d:{value:null},ao:{value:null},px:{value:new T.Vector2()},tn:{value:new T.Vector2()},near:{value:.1},far:{value:100},tm:{value:0},hurt:mFin.uniforms.hurt,sat:{value:.70},ex:{value:1.12},aoK:{value:.9},low:{value:0}});
+{t:{value:null},bl:{value:null},d:{value:null},ao:{value:null},px:{value:new T.Vector2()},tn:{value:new T.Vector2()},near:{value:.1},far:{value:100},tm:{value:0},hurt:mFin.uniforms.hurt,sat:{value:.70},ex:{value:1.12},aoK:{value:.9},low:{value:0},mk:{value:null},olR:{value:2.2},shT:{value:new T.Vector3(.86,.96,1.12)},hlT:{value:new T.Vector3(1.06,1,.9)}});
 let RAO=null;
-renderAll=function(){const q=QUAL[QK];ren.setRenderTarget(RT);ren.render(scene,cam);const sm=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;const ty=Math.tan(cam.fov*PI/360),tx=ty*cam.aspect;
+renderAll=function(){const q=QUAL[QK];ren.setRenderTarget(RT);ren.render(scene,cam);const sm=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;inkMask();const ty=Math.tan(cam.fov*PI/360),tx=ty*cam.aspect;
  const hw=Math.max(2,RT.width>>1),hh=Math.max(2,RT.height>>1);if(!RAO||RAO.width!==hw||RAO.height!==hh){RAO?.dispose();RAO=new T.WebGLRenderTarget(hw,hh,{depthBuffer:false})}
  const ao=QK!=='leve';if(ao){const u=mAO.uniforms;u.d.value=RT.depthTexture;u.px.value.set(1/hw,1/hh);u.tn.value.set(tx,ty);u.near.value=cam.near;u.far.value=cam.far;pass(mAO,RAO)}
  let s=RT.texture,sw=RT.width,sh=RT.height;BL.forEach((b,i)=>{mDown.uniforms.t.value=s;mDown.uniforms.px.value.set(.5/sw*(i?1.4:1),.5/sh*(i?1.4:1));mDown.uniforms.th.value=i?0:1.05;pass(mDown,b);s=b.texture;sw=b.width;sh=b.height});
  if(!UPS.length||UPS[0].width!==BL[0].width||UPS[0].height!==BL[0].height){UPS.forEach(u=>u.dispose());UPS=BL.slice(0,5).map(b=>new T.WebGLRenderTarget(b.width,b.height,{type:T.HalfFloatType,depthBuffer:false}))}
  let up=BL[5];for(let i=4;i>=0;i--){mUp.uniforms.t.value=up.texture;mUp.uniforms.b.value=BL[i].texture;mUp.uniforms.px.value.set(1/up.width,1/up.height);mUp.uniforms.k.value=.85;pass(mUp,UPS[i]);up=UPS[i]}
- const u=mEnd.uniforms;u.t.value=RT.texture;u.bl.value=UPS[0].texture;u.d.value=RT.depthTexture;u.ao.value=RAO.texture;u.aoK.value=ao?.95:0;u.low.value=ao?0:1;u.px.value.set(1/RT.width,1/RT.height);u.tn.value.set(tx,ty);u.near.value=cam.near;u.far.value=cam.far;u.tm.value=UT.value%10;u.hurt.value=Math.max(0,u.hurt.value-.025);pass(mEnd,null);ren.shadowMap.autoUpdate=sm};
+ const u=mEnd.uniforms;u.t.value=RT.texture;u.bl.value=UPS[0].texture;u.d.value=RT.depthTexture;u.ao.value=RAO.texture;u.aoK.value=ao?.95:0;u.low.value=ao?0:1;u.px.value.set(1/RT.width,1/RT.height);u.tn.value.set(tx,ty);u.near.value=cam.near;u.far.value=cam.far;u.mk.value=RMK.texture;u.olR.value=RT.height/900*2.7;u.tm.value=UT.value%10;u.hurt.value=Math.max(0,u.hurt.value-.025);pass(mEnd,null);ren.shadowMap.autoUpdate=sm};
 /* sombras de tocha por qualidade: lanterna do herói + braseiro mais próximo */
 Object.assign(QUAL.ultra,{ps:2});Object.assign(QUAL.alta,{ps:2});Object.assign(QUAL.media,{ps:1});Object.assign(QUAL.leve,{ps:0});
 for(const l of[plight,PL[0]]){l.shadow.mapSize.set(512,512);l.shadow.camera.near=.25;l.shadow.camera.far=16;l.shadow.bias=-.004;l.shadow.normalBias=.04;l.shadow.radius=3}
@@ -92,7 +101,7 @@ const _sq=setQual;setQual=function(k,m){_sq(k,m);const n=QUAL[k].ps;plight.castS
 /* ---- geometria do pacote -> BufferGeometry com normais lisas até a quina ---- */
 const kdOf=(k,r,g,b)=>k<.5?8:k<1.5?(r>g*1.32&&r>b*1.25?3:2):k<2.5?(r>b*1.35?1:0):k<3.5?6:k<4.5?9:k<5.5?(r+g+b>1?5:4):7;
 function packGeo(L,o={}){const cosA=o.cos??.68,ps=[],cs=[],ks=[],wt=[];
- for(const p of L){const v=p.v,n=v.length/10;for(let i=0;i<n;i++){const a=i*10,q=p.f?p.f(v[a],v[a+1],v[a+2]):[v[a],v[a+1],v[a+2]];ps.push(q[0],q[1],q[2]);_c.setRGB(v[a+6],v[a+7],v[a+8],T.SRGBColorSpace);if(p.tint)_c.multiply(p.tint);cs.push(_c.r,_c.g,_c.b);ks.push((p.kd??kdOf(v[a+9],v[a+6],v[a+7],v[a+8]))+1);if(o.skin)wt.push(p.w(q[0],q[1],q[2],v[a+1]))}}
+ for(const p of L){const v=p.v,n=v.length/10;for(let i=0;i<n;i++){const a=i*10,q=p.f?p.f(v[a],v[a+1],v[a+2]):[v[a],v[a+1],v[a+2]],e=p.g?p.g(q[0],q[1],q[2]):q;ps.push(e[0],e[1],e[2]);_c.setRGB(v[a+6],v[a+7],v[a+8],T.SRGBColorSpace);if(p.tint)_c.multiply(p.tint);cs.push(_c.r,_c.g,_c.b);ks.push((p.kd??kdOf(v[a+9],v[a+6],v[a+7],v[a+8]))+1);if(o.skin)wt.push(p.w(q[0],q[1],q[2],v[a+1]))}}
  const n=ps.length/3,nt=n/3,fn=new Float32Array(nt*3),un=new Float32Array(nt*3),M=new Map(),id=new Int32Array(n);let c=0;
  for(let i=0;i<n;i++){const k=Math.round(ps[i*3]*2500)+'_'+Math.round(ps[i*3+1]*2500)+'_'+Math.round(ps[i*3+2]*2500);let q=M.get(k);if(q===undefined)M.set(k,q=c++);id[i]=q}
  const adj=Array.from({length:c},()=>[]);
