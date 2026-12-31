@@ -2,10 +2,10 @@
 /* pele com poros e rugas; pelo em fios. r,g = cor e altura, b,a = relevo */
 TEX.pele=packTex(512,(x,y)=>{const a=NZ.fbm(x,y,5,5),q=(a-.5)*.16,e=(NZ.fbm(x+.5,y+.2,4,4)-.5)*.16,w=Math.abs(NZ.fbm(x+.1+q,y+.4+e,11,3)-.5)*2,b=NZ.fbm(x+.6+e*1.6,y+.2+q*1.6,17,3);return[.5+a*.26+b*.24-sst(.13,0,w)*.16,a]},5);
 TEX.pelo=packTex(512,(x,y)=>{const f=NZ.n(x*26+NZ.n(x*5,y*2,64)*1.2,y*1,26),g=NZ.n(x*9+.4,y*2,9),h=NZ.n(x*61,y*3,61);return[f*.55+g*.2+h*.25,NZ.fbm(x,y,4,3)]},5);
-const UPSR={uPE:{value:TEX.pele},uPL:{value:TEX.pelo}};
+const UVEU={value:0},UVC={value:new T.Color(0x8ad0ff)},UPSR={uPE:{value:TEX.pele},uPL:{value:TEX.pelo}};
 /* camadas: 0 ferro 1 bronze 2/3 pano 4 couro 5 madeira 6 osso 7/8 pedra 9 brasa 10 pele 11 pelo 12 olho 13 breu */
 function inkMat(o={}){const m=new T.MeshStandardMaterial({vertexColors:!o.map,side:T.DoubleSide,roughness:1,metalness:0,envMapIntensity:.75,map:o.map||null,alphaTest:o.map?.5:0,...o.p}),M=o.map?1:0;
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,UPS2,UPSR,{uRim:URim});
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,UPS2,UPSR,{uRim:URim,uVeu:UVEU,uVC:UVC,uT:UT});
  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float kd,mt;attribute vec4 gx;varying vec3 vLP,vLN;varying vec4 vGX;flat varying float vKd;varying mat3 vTB;').replace('#include <begin_vertex>',`#include <begin_vertex>
  {mat3 sk=mat3(1.);
  #ifdef USE_SKINNING
@@ -13,7 +13,7 @@ function inkMat(o={}){const m=new T.MeshStandardMaterial({vertexColors:!o.map,si
  #endif
  vTB=normalMatrix*sk;vLP=position;vLN=normal;vGX=gx;vKd=kd>.5?kd-1.:(mt>.5&&mt<1.5?0.:4.);}`);
  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
- precision highp sampler2DArray;uniform sampler2DArray uTC,uTN;uniform sampler2D uTG,uPE,uPL;uniform vec3 uRim;varying vec3 vLP,vLN;varying vec4 vGX;flat varying float vKd;varying mat3 vTB;vec3 gN,gA;float gR,gM,gE,gH,gS,gO;
+ precision highp sampler2DArray;uniform sampler2DArray uTC,uTN;uniform sampler2D uTG,uPE,uPL;uniform vec3 uRim,uVC;uniform float uVeu,uT;varying vec3 vLP,vLN;varying vec4 vGX;flat varying float vKd;varying mat3 vTB;vec3 gN,gA;float gR,gM,gE,gH,gS,gO;
  vec3 bmp(vec3 n,float h){vec3 p=-vViewPosition,sx=dFdx(p),sy=dFdy(p),r1=cross(sy,n),r2=cross(n,sx);float d=dot(sx,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*n-g);}`)
  .replace('#include <color_fragment>',M?'':'#include <color_fragment>').replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
  {float ly=${M?'2.':'vKd'};vec3 wn=normalize(vLN),b=pow(abs(wn),vec3(5.));b/=b.x+b.y+b.z;gE=ly>8.5&&ly<9.5?1.:0.;gH=0.;gS=0.;gM=0.;gO=${M?'1.':'clamp(vGX.w,.12,1.)'};
@@ -57,7 +57,8 @@ function inkMat(o={}){const m=new T.MeshStandardMaterial({vertexColors:!o.map,si
  float pk=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));outgoingLight*=pk>.55?(.55+(pk-.55)/(1.+(pk-.55)*1.3))/pk:1.;${o.extra||''}}
  #include <opaque_fragment>
  gl_FragColor.a=${o.p?'gl_FragColor.a':'.5'};`)};m.customProgramCacheKey=()=>'real'+M+(o.extra||'');return m}
-const INK=inkMat(),INKH=inkMat({extra:'outgoingLight=outgoingLight*1.35+vec3(.20,.045,.018);'}),INKG=inkMat({p:{transparent:true,opacity:.6},extra:'outgoingLight=mix(outgoingLight,vec3(.10,.30,.28)*(.25+fr*2.4),.7);'}),INKS=inkMat({p:{transparent:true,opacity:.32,depthWrite:false}});
+const INK=inkMat(),INKH=inkMat({extra:'outgoingLight=outgoingLight*1.35+vec3(.20,.045,.018);'}),INKG=inkMat({p:{transparent:true,opacity:.6},extra:'outgoingLight=mix(outgoingLight,vec3(.10,.30,.28)*(.25+fr*2.4),.7);'}),INKS=inkMat({p:{transparent:true,opacity:.32,depthWrite:false}}),
+/* corpo do herói: veias do Véu, mais fortes a cada pedaço de alma */INKP=inkMat({extra:'if(uVeu>0.){float a=texture2D(uTG,vLP.xy*.62+vLP.z*.37).r,b=texture2D(uTG,vLP.zy*.9+.3).g;float v=smoothstep(.05,.0,abs(a-.5))*smoothstep(.62-uVeu*.34,.80-uVeu*.34,b+.18);float pu=.55+.45*sin(uT*2.2+vLP.y*5.);outgoingLight=mix(outgoingLight,outgoingLight*.55,v*uVeu*.6)+uVC*v*pu*(.35+uVeu*1.7);}'});
 MATB=INK;
 flash=function(r,on){for(const x of r.ms)x.material=on?INKH:x.userData.mt||r.mat};
 const inkOn=o=>o;
