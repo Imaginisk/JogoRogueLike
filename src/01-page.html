@@ -40,11 +40,12 @@ kbd{font:800 13px "Alegreya Sans",sans-serif;background:#ece4cd;color:#161311;bo
 .btn.sm{min-height:44px;padding:6px 14px;font-size:15px}
 #load{font-weight:700;color:var(--verd)}
 </style>
+<div id="cover" aria-hidden="true"></div>
 <section id="title">
   <h1>Véu das<br>Cinzas</h1>
   <p>Cinco andares, cada descida com outra ordem, outra luz e outros bichos. Lute, junte comida, acampe entre um andar e outro.</p>
   <div class="row"><span id="load">Acendendo as tochas…</span></div>
-  <div class="kb desk"><kbd>Setas</kbd> andar <kbd>Espaço</kbd> rolar <kbd>A</kbd> atacar <kbd>S</kbd> golpe pesado <kbd>D</kbd> defender <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd> habilidades</div>
+  <div class="kd desk"><div><span class="arr"><kbd class="a"><svg viewBox="0 0 24 24"><path d="M12 5l8 11H4z"/></svg></kbd><kbd class="a"><svg viewBox="0 0 24 24"><path d="M5 12l11-8v16z"/></svg></kbd><kbd class="a"><svg viewBox="0 0 24 24"><path d="M12 19l8-11H4z"/></svg></kbd><kbd class="a"><svg viewBox="0 0 24 24"><path d="M19 12L8 4v16z"/></svg></kbd></span><b>andar</b></div><div><kbd class="w3">Espaço</kbd><b>bater</b></div><div><kbd class="w2">Shift</kbd><b>rolar</b></div><div><kbd class="w2">Ctrl</kbd><b>defender</b></div><div><kbd>S</kbd><b>golpe pesado</b></div><div><span><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd></span><b>habilidades</b></div></div>
 </section>
 
 <style>
@@ -237,6 +238,32 @@ img.th{width:50px;height:50px;object-fit:contain;flex:none;filter:drop-shadow(0 
 #fade{position:fixed;inset:0;background:#050304;opacity:0;pointer-events:none;transition:opacity .55s}#fade.on{opacity:1;pointer-events:auto}
 </style>
 <section id="camp" class="hide"></section><div id="fade"></div>
+<style>
+/* capa ilustrada */
+#cover{position:fixed;inset:0;overflow:hidden;background:#1a0a14}#cover>*{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;will-change:transform}
+#title{background:linear-gradient(90deg,rgba(11,7,16,.9),rgba(11,7,16,.62) 26%,transparent 44%)}#title h1{color:#f6ead2;text-shadow:0 5px 0 #0b0710,0 0 40px #0b0710;-webkit-text-stroke:0}#title p{max-width:21em;text-shadow:0 0 6px #0b0710,0 0 12px #0b0710,0 2px 3px #0b0710}
+#title .btn{border:3px solid #0b0710;box-shadow:0 0 0 2px #c8862e;font-size:19px;border-radius:2px}
+.fl{animation:fl .9s steps(4) infinite alternate}@keyframes fl{0%{transform:scale(1,1)}35%{transform:scale(.9,1.12) skewX(3deg)}70%{transform:scale(1.06,.94) skewX(-4deg)}100%{transform:scale(.95,1.08) skewX(2deg)}}
+.em{animation:em 8s linear infinite}@keyframes em{0%{transform:translate(0,60px);opacity:0}20%{opacity:1}70%{opacity:.9}100%{transform:translate(46px,-240px);opacity:0}}
+.kd{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:end;margin-top:30px;max-width:min(560px,38vw)}.kd>div{display:grid;gap:7px;justify-items:center;font-size:15px}.kd b{font-weight:700;text-shadow:0 0 5px #0b0710,0 0 5px #0b0710}
+.kd kbd{display:inline-grid;place-items:center;height:36px;min-width:36px;padding:0 8px;font-size:16px;border:3px solid #0b0710;border-radius:5px;box-shadow:0 4px 0 #0b0710;margin:0 2px}.kd .w3{min-width:150px}.kd .w2{min-width:64px}
+.arr{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:38px 38px;gap:3px 0;justify-items:center}.arr kbd{padding:0;margin:0}.arr svg{width:17px;height:17px;fill:#0b0710}.arr kbd:nth-child(1){grid-area:1/2}.arr kbd:nth-child(2){grid-area:2/1}.arr kbd:nth-child(3){grid-area:2/2}.arr kbd:nth-child(4){grid-area:2/3}
+@media (pointer:coarse){#title .kd{display:none}}
+@media (max-width:760px){.kd{max-width:none}#title{background:linear-gradient(transparent 20%,rgba(11,7,16,.92) 74%)}#title h1{font-size:64px}}@media (max-height:700px){.kd{margin-top:16px}#title h1{font-size:clamp(50px,7vw,96px)}}
+/* conversa */
+#modal.talking{align-items:flex-end;padding:0;background:linear-gradient(rgba(11,7,16,.35),rgba(11,7,16,.86) 70%)}#modal.talking .box{width:100%;max-width:none;max-height:100vh;background:none;border:0;padding:0;overflow:visible;border-radius:0}
+.tk{display:grid;grid-template-columns:minmax(300px,42vw) minmax(0,1fr);align-items:end;max-width:1500px;margin:0 auto;padding:0 3vw var(--cut,0px)}.tk .bust{height:min(84vh,860px);width:100%;object-fit:contain;object-position:50% 100%;display:block;animation:pin .32s ease-out;filter:drop-shadow(0 0 30px #0b0710)}.tk.st .bust{animation:none}@keyframes pin{from{transform:translateX(-70px);opacity:0}}
+.tk .tb{margin:0 0 5vh -40px;position:relative;background:#17100e;border:4px solid #050304;box-shadow:0 0 0 2px #8a6634,0 20px 60px #000;padding:22px 30px 24px}#modal .tk h2{font-size:52px;line-height:.9}.tk .ep{color:var(--gold);font-weight:700;margin:2px 0 0!important}.tk .talk{font-size:21px;max-width:none}.tk .opts button{border:3px solid #050304;box-shadow:0 0 0 1px #5c4a30;background:#221814;font-size:17px}.tk .opts button:hover{background:#3a251b}
+@media (max-width:760px){.tk{grid-template-columns:1fr;padding:0 10px 10px}.tk .bust{height:44vh}.tk .tb{margin:-40px 0 0;padding:16px 18px;max-height:58vh;overflow-y:auto}#modal .tk h2{font-size:38px}.tk .talk{font-size:18px}}
+@media (max-height:480px){.tk .bust{height:96vh}.tk .tb{margin-bottom:8px;max-height:92vh;overflow-y:auto}}
+/* alma */
+.soul{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;align-items:center}.soul .bust{width:100%;display:block}@media (max-width:640px){.soul{grid-template-columns:1fr}.soul .bust{height:26vh;object-fit:contain}}
+.sou{display:inline-flex;gap:5px}.sou svg{width:24px;height:32px;overflow:visible}.sou path{fill:#2a2433;stroke:#050304;stroke-width:2.4;stroke-linejoin:round}.sou .e{fill:#050304;stroke:none}.sou .on path{fill:#6ae0ff}.sou .on .e{fill:#0b2030}
+.sow{display:flex;align-items:center;gap:10px;margin:2px 0 0 10px}.sow em{font-style:normal;font-weight:700;color:#8ad8f0;font-size:15px;text-shadow:0 1px 3px #000}.sow .sou svg{width:20px;height:27px}
+#dia{bottom:calc(14px + var(--cut,0px))}#ask{bottom:calc(212px + var(--cut,0px))}#vit{top:calc(18px + var(--cutt,0px))}#tr{top:calc(20px + var(--cutt,0px))}#boss{top:calc(12px + var(--cutt,0px))}
+#pick .act{padding-bottom:calc(26px + var(--cut,0px))}#camp .pn{padding-bottom:calc(24px + var(--cut,0px))}
+.vol{display:flex;gap:8px;align-items:center;margin:6px 0}.vol b{width:80px}
+</style>
 <div id="touch"></div>
 <div id="modal" class="hide" role="dialog" aria-modal="true"><div class="box"></div></div>
 <script>addEventListener("error",()=>{const l=document.getElementById("load");if(l)l.textContent="Não deu para abrir o jogo aqui. Recarregue ou use um navegador com WebGL."},true)</script>

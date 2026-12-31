@@ -6,15 +6,16 @@ function inkMat(o={}){const m=new T.MeshStandardMaterial({vertexColors:!o.map,si
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uTG;uniform vec3 uRim;varying vec3 vLP;flat varying float vKd;vec3 gA;')
  .replace('#include <color_fragment>','').replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
  ${o.map?'gA=diffuseColor.rgb*2.1;':'gA=vColor.rgb;'}diffuseColor.rgb=vec3(1.);`)
- .replace('#include <opaque_fragment>',`{float ly=${o.map?'2.':'vKd'};float A0=dot(gA,vec3(.3,.58,.12));vec3 A=max(vec3(0.),mix(vec3(A0),gA,1.16))*1.42;
- vec3 li=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse*.7;float l=dot(li,vec3(.35,.45,.2));vec2 q=${o.map?'vMapUv*1.3':'vLP.xy*1.25+vLP.z*.8'};float nz=texture2D(uTG,q).g,n2=texture2D(uTG,q*3.1+.3).g;
- vec3 K=normalize(vec3(-.52,.78,.40));float s=(.5+.5*dot(normal,K))*.80+clamp(l*.7,0.,1.)*.20+(nz-.5)*.44;
- float h=sin((${o.map?'(vMapUv.x*.8+vMapUv.y*.35)*1.3':'vLP.x*.75+vLP.y*.8+vLP.z*.55'})*118.+n2*5.);float ink=smoothstep(-.018,.018,.462+h*.065-s);
- vec3 c=A*mix(vec3(.46,.42,.56),vec3(1.),smoothstep(.625,.655,s));c=mix(c,A*1.26+.02,smoothstep(.82,.85,s));
- if(ly<1.5){float sp=pow(max(dot(normal,normalize(K+vec3(0.,0.,1.))),0.),16.)+(n2-.5)*.35;c=mix(c,vec3(.86,.85,.80)*(.35+A*.7),smoothstep(.55,.62,sp));}
- vec3 tn=li/max(l,.02);c*=mix(vec3(1.),clamp(tn,0.,1.8),.30)*(.62+.34*clamp(l*.9,0.,1.));
- c=mix(c,vec3(.010,.007,.014),ink);float fr=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);c+=uRim*.34*smoothstep(.60,.68,fr)*smoothstep(-.1,.25,normal.y)*step(.2,-normal.x*.5+.5)*(1.-ink*.6);
- c=min(c,vec3(.80,.77,.72));if(ly>8.5)c=gA*4.5;${o.extra||''}outgoingLight=c;}
+ .replace('#include <opaque_fragment>',`{float ly=${o.map?'2.':'vKd'};float A0=dot(gA,vec3(.3,.58,.12));vec3 A=max(vec3(0.),mix(vec3(A0),gA,.98))*1.10;
+ vec3 li=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse*.7;float l=dot(li,vec3(.35,.45,.2));
+ /* luz de desenho: três cores chapadas, borda de pincel larga, sem grão */
+ vec3 K=normalize(vec3(-.55,.70,.46));float wb=${o.map?'0.':'sin(vLP.x*9.+vLP.y*13.)*.018+sin(vLP.y*31.-vLP.x*17.)*.010'};float s=.5+.5*dot(normal,K)+wb+clamp(l-.25,-.25,.35)*.16;
+ float aa=max(fwidth(s),.004);float ink=1.-smoothstep(.355-aa,.355+aa,s);
+ vec3 sh=A*vec3(.36,.28,.46);vec3 c=mix(sh,A,smoothstep(.615-aa,.615+aa,s));c=mix(c,min(A*1.24+.035,vec3(.80)),smoothstep(.905-aa,.905+aa,s));
+ if(ly<1.5){float sp=dot(normal,normalize(K+vec3(.1,.1,.9)));float b1=smoothstep(.955-aa,.955+aa,sp),b2=smoothstep(.70-aa,.70+aa,sp)*(1.-smoothstep(.77-aa,.77+aa,sp));c=mix(c,vec3(.88,.87,.84)*(.5+A*.55),max(b1,b2*.55));}
+ vec3 tn=li/max(l,.02);c*=mix(vec3(1.),clamp(tn,0.,1.7),.22)*(.70+.30*clamp(l*1.1,0.,1.));
+ c=mix(c,vec3(.012,.008,.018),ink*.92);float fr=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);float rim=smoothstep(.62-aa,.62+aa,fr+normal.x*.22)*step(.0,normal.x*.7+normal.y*.3);c=mix(c,uRim*.62+A*.35,rim*.55);
+ c=min(c,vec3(.78,.75,.70));if(ly>8.5)c=gA*4.5;${o.extra||''}outgoingLight=c;}
  #include <opaque_fragment>`)};m.customProgramCacheKey=()=>'ink'+(o.map?1:0)+(o.extra||'');return m}
 const INK=inkMat(),INKH=inkMat({extra:'c=mix(c,mix(vec3(1.,.80,.58),c,ink*.9),.62);'}),INKG=inkMat({p:{transparent:true,opacity:.62},extra:'c=mix(c,vec3(.25,.85,.8)*(.25+fr),.72);'}),INKS=inkMat({p:{transparent:true,opacity:.32,depthWrite:false}});
 MATB=INK;

@@ -12,9 +12,10 @@ Roguelike 3D de masmorra, fantasia sombria, câmera isométrica em perspectiva. 
 | Ação | Teclado | Celular |
 |---|---|---|
 | Andar | setas | alavanca à esquerda |
-| Rolar | Espaço | pegadas |
-| Ataque leve (segurar repete) / pesado | A / S | espada / martelo |
-| Defender (aparar no instante certo) | D ou Shift | escudo |
+| Bater (segurar repete) | Espaço (ou A) | espada |
+| Golpe pesado | S | martelo |
+| Rolar | Shift (ou D) | pegadas |
+| Defender (aparar no instante certo) | Ctrl | escudo |
 | Habilidades | Z X C V (ou 1 a 4) | 4 botões |
 | Frasco / item | F / R | frasco / coração |
 | Travar mira | Q | automático |
@@ -44,7 +45,11 @@ python3 tools/pack_textures.py <pasta do pacote>
 - `src/17-andares.js`: gerador de andares (traçado, biomas, luz, clima, peças, povoamento, mapa).
 - `src/18-acampamento.js`: fome, cansaço, estresse, cozinha, sono, níveis, habilidades, gravação.
 - `src/19-hud.js`: painel com globos, vigor, experiência e teclas.
-- `tests/`: `keys.py` (controles e fluxo), `bot2.py` (joga a descida inteira), `andares.py` e `passagem.py` (conferem os andares gerados), `shot.py` (prints).
-- `docs/prints-andares/`: prints reais desta etapa. `docs/prints/`: etapa anterior.
+- `src/21-bonecos.js`: corpos cartoon de heróis, raças, inimigos e guardiões.
+- `src/22-regras.js`: vigor e desistência dos inimigos, dificuldade por andar, tentativas e desgaste da alma.
+- `src/23-arte2d.js`: capa e retratos 2D em SVG.
+- `src/24-som.js`: trilha gerada em tempo real e efeitos sonoros.
+- `tests/`: `keys.py` (controles e fluxo), `bot2.py` (joga a descida inteira), `andares.py` e `passagem.py` (conferem os andares gerados), `shot.py` (prints), `som.py` (mede volume e brilho da trilha).
+- `docs/prints-bonecos/`: prints reais desta etapa. `docs/prints-andares/` e `docs/prints/`: etapas anteriores.
 
 Bibliotecas: three.js (MIT), ícones Lucide (ISC), fontes Grenze Gotisch e Alegreya Sans (OFL).

@@ -68,7 +68,7 @@ newRun=function(cls,race=pr){const o=P?.rig;P=newPlayer(cls,race);P.rig=o;recomp
 {const bg=begin;begin=function(){bg();G.dist=ISO.dist;$('#touch').classList.toggle('on',TCH)}}
 save=function(){};
 /* ---- mouse ---- */
-canvas.addEventListener('pointerdown',e=>{audioOn();if(G.st!=='play'||G.pause||e.pointerType==='touch')return;MS.x=e.clientX;MS.y=e.clientY;MS.t=G.t;if(e.button===0){if(IN.keys.ShiftLeft||IN.keys.ShiftRight)attack(1);else{attack(0);IN.hold=1}}else if(e.button===2)IN.guard=1;else if(e.button===1){toggleLock();e.preventDefault()}});
+canvas.addEventListener('pointerdown',e=>{audioOn();if(G.st!=='play'||G.pause||e.pointerType==='touch')return;MS.x=e.clientX;MS.y=e.clientY;MS.t=G.t;if(e.button===0){attack(0);IN.hold=1}else if(e.button===2)IN.guard=1;else if(e.button===1){toggleLock();e.preventDefault()}});
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;MS.x=e.clientX;MS.y=e.clientY;MS.t=G.t});
 addEventListener('pointerup',e=>{if(e.pointerType==='touch')return;if(e.button===2)IN.guard=0;else IN.hold=0});addEventListener('blur',()=>{IN.guard=0});addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(G.st==='play')G.dist=clamp(G.dist+Math.sign(e.deltaY)*1.1,12,24)},{passive:false});

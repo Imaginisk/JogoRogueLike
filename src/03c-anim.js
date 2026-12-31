@@ -21,11 +21,12 @@ function animate(r,dt,a){ /* a:{m:modo,p:progresso,an:pose,wf:fração de prepar
   const B={torso:[run*.22+Math.sin(t*.9)*.02*(1-run),s*.12*run,0],head:[-run*.08,0,0],aR:[-.25+s*.7*run,0,-.14],fR:[-.55-run*.5,0,0],aL:[-.1-s*.75*run,0,.16],fL:[-.3-run*.7,0,0],wR:Z3};
   if(r.w==='arco'||r.w==='tomo'){B.aL=[-.6-s*.2*run,0,.2];B.fL=[-.9,0,0]}
   if(r.fire&&r.fire.visible){B.aL=[-.3-s*.16*run,0,.62];B.fL=[-1.18+s*.08*run,0,0]}
-  if(a.m==='roll'){for(const n of['torso','aR','aL','fR','fL','lR','lL','kR','kL'])set(n,{torso:1,aR:-1,aL:-1,fR:-1.8,fL:-1.8,lR:-1.9,lL:-1.9,kR:2.1,kL:2.1}[n],0,0,.5);r.spin.rotation.x=a.p*PI*2;r.spin.position.y=.55*Math.sin(Math.min(1,a.p*1.1)*PI)*.5-.0;j.hips.position.y=lerp(j.hips.position.y,.62,.4);
+  if(a.m==='roll'){for(const n of['torso','aR','aL','fR','fL','lR','lL','kR','kL'])set(n,{torso:1,aR:-1,aL:-1,fR:-1.8,fL:-1.8,lR:-1.9,lL:-1.9,kR:2.1,kL:2.1}[n],0,0,.5);r.spin.rotation.x=a.p*PI*2;r.spin.position.y=.55*Math.sin(Math.min(1,a.p*1.1)*PI)*.5-.0;j.hips.position.y=lerp(j.hips.position.y,(r.hy||.8)*.8,.4);
    /* gira em torno do centro */const an=a.p*PI*2;r.spin.position.y=.6-.6*Math.cos(an);r.spin.position.z=-.6*Math.sin(an);return}
   r.spin.position.y=lerp(r.spin.position.y,0,.4);r.spin.position.z=lerp(r.spin.position.z,0,.4);r.spin.rotation.x=a.m==='die'?lerp(r.spin.rotation.x,-1.5,k*.6):0;
   if(a.m==='hurt'){B.torso=[-.35,.3,0];B.head=[-.3,0,0];B.aR=[-.5,0,-.7];B.aL=[-.5,0,.7]}
   if(a.m==='stun'){B.torso=[.55,Math.sin(t*2)*.1,0];B.head=[.5,0,Math.sin(t*2)*.2];B.aR=[-.6,0,-.1];B.aL=[-.6,0,.1]}
+  if(a.m==='tired'){B.torso=[.52+Math.sin(t*3.2)*.10,0,0];B.head=[.30+Math.sin(t*3.2+.6)*.12,0,0];B.aR=[-.55,0,-.02];B.aL=[-.55,0,.02];B.fR=[-.2,0,0];B.fL=[-.2,0,0]}
   const sit=a.m==='sit';if(sit){B.torso=[.26+Math.sin(t*.7)*.02,.06,0];B.head=[.16+Math.sin(t*.35)*.05,Math.sin(t*.23)*.22,0];B.aR=[-.62,0,.12];B.fR=[-.95,0,0];B.aL=[-.62,0,-.12];B.fL=[-.95,0,0]}
   if(ps)Object.assign(B,ps);
   if(a.m!=='die'){const hu=r.o.hunch||0;B.torso=[B.torso[0]+hu,B.torso[1],B.torso[2]];B.head=B.head?[B.head[0]-hu*.8,B.head[1],B.head[2]]:B.head}
@@ -34,7 +35,7 @@ function animate(r,dt,a){ /* a:{m:modo,p:progresso,an:pose,wf:fração de prepar
   if(j.lR&&sit){set('lR',-1.42,0,-.16);set('lL',-1.28,0,.16);set('kR',1.32,0,0);set('kL',1.05,0,0)}else if(j.lR){set('lR',lg?-.45:-s*.85*run,0,-.05);set('lL',lg?.4:s*.85*run,0,.05);set('kR',lg?.35:Math.max(0,c)*1.15*run+.05,0,0);set('kL',lg?.35:Math.max(0,-c)*1.15*run+.05,0,0)}
   if(j.rag)set('rag',run*.3+Math.sin(t*1.1)*.03,0,s*.05*run);
   if(j.skirt)set('skirt',run*.22+(r.o.float?Math.sin(t)*.06:s*.05*run),0,s*.06*run);
-  bob=run*Math.abs(c)*.07+(r.o.float?.25+Math.sin(t*.8)*.09:0);j.hips.position.y=lerp(j.hips.position.y,sit?.56:(r.hy||.92)+bob-(lg?.08:0),k);
+  bob=run*Math.abs(c)*.07+(r.o.float?.25+Math.sin(t*.8)*.09:0);j.hips.position.y=lerp(j.hips.position.y,sit?.50:(r.hy||.92)+bob-(lg?.08:0),k);
  }else if(r.kind==='beast'){
   const w=a.m==='atk',up=w&&a.p<a.wf;r.spin.rotation.x=a.m==='die'?0:lerp(r.spin.rotation.x,w?(up?-.35:.25):0,k);r.spin.rotation.z=a.m==='die'?lerp(r.spin.rotation.z,1.5,k*.6):0;
   set('aR',w&&!up?-1.4:s*.8*run,0,0);set('aL',w&&!up?-1.4:-c*.8*run,0,0);set('lR',-c*.8*run,0,0);set('lL',s*.8*run,0,0);set('head',w?(up?.4:-.3):Math.sin(t*.5)*.08,0,0);set('tail',.2,Math.sin(t*1.2)*.4,0);j.torso.position.y+=((j.y0||(j.y0=j.torso.position.y))+Math.abs(s)*.08*run-j.torso.position.y)*k;
