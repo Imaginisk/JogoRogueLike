@@ -22,7 +22,7 @@ Roguelike 3D de masmorra, fantasia sombria, câmera isométrica em perspectiva. 
 | Interagir | E | toque no aviso |
 | Mochila / ficha | Tab / N | mochila |
 
-O mouse é opcional: clique ataca na direção do cursor, botão direito defende, roda aproxima.
+O mouse é opcional: clique ataca na direção do cursor, botão direito defende. A roda do mouse ou as teclas − e + mudam a distância da câmera.
 
 ## Montar
 
@@ -40,16 +40,16 @@ python3 tools/pack_textures.py <pasta do pacote>
 - `src/11-dark.js`: materiais envelhecidos, sombras das tochas, oclusão, gradação de cor.
 - `src/12-actors.js`: personagens, armas e inimigos refinados, com pele articulada.
 - `src/13-sala.js`: a cripta da tela inicial. `src/14-demo.js`: câmera, defesa, mouse e toque.
-- `src/15-tinta.js`: estilo de tinta dos personagens e efeitos de habilidade.
+- `src/15-tinta.js`: material realista dos personagens (pele, pelo, tecido, metal, olho) e efeitos de habilidade. O nome do arquivo é antigo.
 - `src/16-criaturas.js`: paletas dos heróis, inimigos e guardiões por bioma.
 - `src/17-andares.js`: gerador de andares (traçado, biomas, luz, clima, peças, povoamento, mapa).
 - `src/18-acampamento.js`: fome, cansaço, estresse, cozinha, sono, níveis, habilidades, gravação.
 - `src/19-hud.js`: painel com globos, vigor, experiência e teclas.
-- `src/21-bonecos.js`: corpos cartoon de heróis, raças, inimigos e guardiões.
+- `src/21-bonecos.js`: corpos de heróis, raças, inimigos e guardiões.
 - `src/22-regras.js`: vigor e desistência dos inimigos, dificuldade por andar, tentativas e desgaste da alma.
 - `src/23-arte2d.js`: capa e retratos 2D em SVG.
 - `src/24-som.js`: trilha gerada em tempo real e efeitos sonoros.
 - `tests/`: `keys.py` (controles e fluxo), `bot2.py` (joga a descida inteira), `andares.py` e `passagem.py` (conferem os andares gerados), `shot.py` (prints), `som.py` (mede volume e brilho da trilha).
-- `docs/prints-bonecos/`: prints reais desta etapa. `docs/prints-andares/` e `docs/prints/`: etapas anteriores.
+- `docs/prints-realistas/`: prints reais desta etapa. `docs/prints-bonecos/`, `docs/prints-andares/` e `docs/prints/`: etapas anteriores.
 
 Bibliotecas: three.js (MIT), ícones Lucide (ISC), fontes Grenze Gotisch e Alegreya Sans (OFL).

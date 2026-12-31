@@ -1,5 +1,8 @@
 /* ===== FLUXO DA SALA, CÂMERA ISOMÉTRICA, DEFESA E CONTROLES ===== */
-const ISO={yaw:-PI*.75,pit:.80,fov:25,dist:17};
+const ISO={yaw:-PI*.75,pit:.80,fov:25,dist:27,min:17,max:38};
+function zoomBy(d){if(G.st!=='play')return;ISO.dist=G.dist=clamp(G.dist+d,ISO.min,ISO.max);try{localStorage.setItem('veu.cam',G.dist)}catch(e){}}
+/* a roda do mouse muda a distância e a escolha fica guardada */
+{let v=0;try{v=+localStorage.getItem('veu.cam')}catch(e){}if(v>=ISO.min&&v<=ISO.max)ISO.dist=v;else if(matchMedia('(pointer:coarse)').matches)ISO.dist=23}
 const TCH=matchMedia('(pointer:coarse)').matches;if(TCH)document.documentElement.classList.add('tch');
 if(TCH&&QAUTO)setQual('media');
 /* ---- defesa: escudo segura melhor; levantar a guarda na hora certa apara ---- */
@@ -43,8 +46,8 @@ updCam=function(dt,rdt){const por=innerWidth/innerHeight;
  if(G.st==='title'){const t=G.t;cam.fov=30;cam.updateProjectionMatrix();const a=ISO.yaw+Math.sin(t*.06)*.09,p=.5,D=por<1?20:19.5,x=por<1?.7:1.2,z=por<1?-3.4:-3.6;cam.position.set(x-Math.sin(a)*Math.cos(p)*D,1.3+Math.sin(p)*D,z-Math.cos(a)*Math.cos(p)*D);cam.lookAt(x+(por<1?0:-1.9),por<1?-.4:1.6,z+(por<1?0:1.9));return}
  if(G.st==='pick'){const t=G.t,s=(RACE[P.race]||{}).s||1,D=(por<1?9.5:5.4)*(.5+.5*s),a=P.yaw+.32+Math.sin(t*.4)*.3,sh=por<1?0:.62*D/5.4;cam.fov=28;cam.updateProjectionMatrix();cam.position.set(P.x+Math.sin(a)*D,P.y+1.55*s+.35,P.z+Math.cos(a)*D);cam.lookAt(P.x+Math.cos(a)*sh,P.y+(por<1?-.12:1.02)*s,P.z-Math.sin(a)*sh);return}
  if(cam.fov!==ISO.fov){cam.fov=ISO.fov;cam.updateProjectionMatrix()}
- const L=G.lock;if(L&&(!alive(L)||hyp(L.x-P.x,L.z-P.z)>30))G.lock=null;G.yaw=ISO.yaw;const k=1-Math.exp(-rdt*7);let tx=P.x,tz=P.z;const F=G.boss||G.lock;if(F){tx=lerp(tx,F.x,.28);tz=lerp(tz,F.z,.28)}ccx=lerp(ccx,tx,k);ccz=lerp(ccz,tz,k);ccy=lerp(ccy,P.y,k);if(hyp(ccx-P.x,ccz-P.z)>14)snapCam();
- const D0=G.dist*(por<.8?1.45:por<1.2?1.2:1)*(G.boss?1.14:1);ccd=lerp(ccd,D0,1-Math.exp(-rdt*3));G.shake=Math.max(0,G.shake-rdt*1.4);const s=reduced?0:G.shake*.3,cp=Math.cos(ISO.pit),sp=Math.sin(ISO.pit);cam.position.set(ccx-Math.sin(ISO.yaw)*cp*ccd+rnd(-s,s),ccy+1+sp*ccd+rnd(-s,s),ccz-Math.cos(ISO.yaw)*cp*ccd+rnd(-s,s));cam.lookAt(ccx,ccy+1,ccz);
+ const L=G.lock;if(L&&(!alive(L)||hyp(L.x-P.x,L.z-P.z)>30))G.lock=null;G.yaw=ISO.yaw;const k=1-Math.exp(-rdt*7);let tx=P.x,tz=P.z;const F=G.boss||G.lock;if(F){tx=lerp(tx,F.x,.28);tz=lerp(tz,F.z,.28)}ccx=lerp(ccx,tx,k);ccz=lerp(ccz,tz,k);ccy=lerp(ccy,P.y,k);if(hyp(ccx-P.x,ccz-P.z)>18)snapCam();if(scene.fog&&W?.grid&&W.fd)scene.fog.density=W.fd*17/Math.max(17,ccd);
+ const D0=G.dist*(por<.8?1.3:por<1.2?1.15:1)*(G.boss?1.08:1);ccd=lerp(ccd,D0,1-Math.exp(-rdt*3));G.shake=Math.max(0,G.shake-rdt*1.4);const s=reduced?0:G.shake*.3,cp=Math.cos(ISO.pit),sp=Math.sin(ISO.pit);cam.position.set(ccx-Math.sin(ISO.yaw)*cp*ccd+rnd(-s,s),ccy+1+sp*ccd+rnd(-s,s),ccz-Math.cos(ISO.yaw)*cp*ccd+rnd(-s,s));cam.lookAt(ccx,ccy+1,ccz);
  /* recorte em volta do herói quando algo passa na frente */_v.set(P.x,P.y+1,P.z).project(cam);UHOLE.value.set((_v.x*.5+.5)*RT.width,(_v.y*.5+.5)*RT.height,RT.height*3.1/ccd,1);UPV.value.set(0,0,_v2.set(P.x,P.y+1,P.z).applyMatrix4(cam.matrixWorldInverse).z*-1)};
 let shN=0;/* sombras: a do herói a cada quadro (ou alternado), as fixas mais espaçadas */
 function shadowBudget(){shN++;const lo=QUAL[QK].ps<2;plight.shadow.autoUpdate=false;PL[0].shadow.autoUpdate=false;sun.shadow.autoUpdate=false;if(shN<4||(lo?shN%3===0:shN%2===0))plight.shadow.needsUpdate=true;if(shN<4||shN%(lo?6:4)===1)PL[0].shadow.needsUpdate=true;if(shN<4||(lo?shN%3===1:shN%2===1))sun.shadow.needsUpdate=true}
@@ -54,7 +57,7 @@ updWorld=function(dt){shadowBudget();const f=UT.value,w=W,play=G.st==='play';if(
  if(w.grate&&Math.random()<dt*7)spark(w.grate.x+rnd(-.7,.7),.1,w.grate.z+rnd(-.7,.7),1,0xff6a24,{sp:.2,up:1.4,g:-.8,l:1.8,sz:.04});
  const F=P.rig?.fire;if(F){F.getWorldPosition(_v);plight.position.set(lerp(P.x,_v.x,.8)+.12,_v.y+1,lerp(P.z,_v.z,.8)+.12);plight.intensity=(play?22:22)*(1+Math.sin(f*13)*.07+Math.sin(f*29)*.05);plight.color.set(0xff9448);if(play&&Math.random()<dt*5)spark(_v.x,_v.y+.4,_v.z,1,0xff8a30,{sp:.3,up:1.4,g:-1,l:.8,sz:.035})}
  else{plight.position.set(P.x+1.1,P.y+3.1,P.z+1.1);plight.intensity=play?21:20;plight.color.set(0xffb27a)}plight.distance=13;
- if(!play){const s=G.st==='pick'?1:0;plight.position.set(P.x+Math.sin(P.yaw+.75)*2.3,P.y+2.6,P.z+Math.cos(P.yaw+.75)*2.3);plight.intensity=s?26:0}};
+ if(!play){const s=G.st==='pick'?1:0;plight.position.set(P.x+Math.sin(P.yaw+.75)*2.3,P.y+2.6,P.z+Math.cos(P.yaw+.75)*2.3);plight.intensity=s?34:0;plight.color.set(0xffead2)}};
 /* ---- telas ---- */
 const TW={guerreiro:'espada'};
 function heroPose(cls){P=newPlayer(cls,pr);P.x=0;P.z=-3.1;P.y=0;P.yaw=.5;recompute(1)}
@@ -71,7 +74,7 @@ save=function(){};
 canvas.addEventListener('pointerdown',e=>{audioOn();if(G.st!=='play'||G.pause||e.pointerType==='touch')return;MS.x=e.clientX;MS.y=e.clientY;MS.t=G.t;if(e.button===0){attack(0);IN.hold=1}else if(e.button===2)IN.guard=1;else if(e.button===1){toggleLock();e.preventDefault()}});
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;MS.x=e.clientX;MS.y=e.clientY;MS.t=G.t});
 addEventListener('pointerup',e=>{if(e.pointerType==='touch')return;if(e.button===2)IN.guard=0;else IN.hold=0});addEventListener('blur',()=>{IN.guard=0});addEventListener('contextmenu',e=>e.preventDefault());
-canvas.addEventListener('wheel',e=>{e.preventDefault();if(G.st==='play')G.dist=clamp(G.dist+Math.sign(e.deltaY)*1.1,12,24)},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.sign(e.deltaY)*1.5)},{passive:false});
 /* ---- toque ---- */
 {const T0=$('#touch'),b=(id,ic,x,y,c='')=>`<button id="${id}" class="${c}" style="--x:${x};--y:${y}">${icon(ic)}<span class="cd" hidden></span><span class="n"></span></button>`;
  T0.innerHTML=`<div id="joy"><i><u></u></i></div>`+b('tA','sword',22,26,'big')+b('tH','hammer',112,20)+b('tD','footprints',106,84)+b('tG','shield-plus',40,116)+[0,1,2,3].map(i=>b('t'+i,'star',[176,172,112,44][i],[24,88,150,182][i])).join('')+b('tF','flask-round',240,24)+b('tI','heart',240,88)+b('tM','backpack',180,152);
