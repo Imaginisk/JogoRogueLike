@@ -1,8 +1,55 @@
 # Progresso
 
-Última atualização: 31/12/2026. Etapa atual: **personagens com acabamento realista e câmera mais afastada, aguardando avaliação.** Branch: `bonecos-realistas`.
+Última atualização: 31/12/2026. Etapa atual: **jogo completo, do menu aos créditos, com versão para Windows. Aguardando avaliação.** Branch: `jogo-completo`.
+
+## O que a análise mostrou
+
+Fiz partidas automáticas com as 14 classes (`tests/medir.py`), com um jogador que erra 85% das esquivas, e medi cada andar.
+
+| Problema encontrado | O que mudou |
+|---|---|
+| Itens eram enfeite: porcentagens pequenas, às vezes de atributo que a classe não usa, e uma nota "+12" sem explicação | 27 runas que mudam o jeito de jogar, atributos sempre úteis para a classe e comparação clara ("Golpes +18%, Vida −14") |
+| Ouro sobrava: até 1.800 por andar sem onde gastar | Barraca da Mirela no acampamento: peças, frasco extra, vela da alma, troca de runa, mantimentos |
+| O último andar cobrava o dobro do anterior e, com itens novos, virou o mais fácil | Vida e dano refeitos por andar |
+| Quem começa não recebia explicação | 16 dicas que aparecem na hora em que fazem sentido, uma vez só |
+| Morrer não deixava nada | A cela: riscos na parede compram 10 lembranças permanentes |
+| Salas parecidas | Sala do sino: tranca, três ondas, baú raro e bênção. Letras no mapa mostram o tipo de sala |
+| Trava grave: apertar E no portal durante a absorção perdia a saída | Corrigido |
+
+Dano recebido por andar, em vidas cheias (últimas partidas automáticas que chegaram ao fim; amostra pequena): 1,0 · 1,8 · 3,2 · 1,6 · 2,8. Antes: 0,9 · 1,3 · 1,8 · 1,8 · 3,6. Depois dessa medição ainda baixei um pouco o andar 3 e subi o 4. Luta com guardião: de 20 s no primeiro a cerca de 50 s nos últimos.
 
 ## Concluído nesta etapa
+
+- **História:** abertura em cinco quadros ilustrados com legenda, lembrança a cada guardião, três finais, créditos rolando. Texto em `src/26-historia.js`.
+- **Absorção:** o guardião cai, a alma passa para o herói por fios de sombra e ele ganha um poder e atributos. Em troca, o Véu cresce no corpo e o estresse mínimo sobe.
+- **Rosto fragmentado:** toda raça começa com uma casca rachada e dois olhos pintados. A cada guardião cai um pedaço; no quinto, o rosto inteiro volta. Rostos, cabelos, barbas e elmos refeitos. Retratos das conversas agora são o próprio personagem de perto.
+- **Falas do personagem** durante o jogo, com legenda, por bioma, luta, fome, cansaço, estresse e itens.
+- **Loucura:** acima de 70 de estresse aparecem vultos que ferem a mente; acima de 88 ferem o corpo. As bordas da tela fecham, olhos piscam, números mentem.
+- **Comida com qualidade:** três mexidas no tempo certo. Queimado, comível, bom ou no ponto mudam o estresse e a força do efeito. Comida crua tem efeito próprio.
+- **Menu:** continuar, novo jogo, criar personagem com nome, rever a abertura, a cela, opções (interface, som, vídeo, controles), créditos e sair. Três dificuldades.
+- **Som:** 143 efeitos gravados e oito instrumentos reais, todos CC0. Ver `CREDITOS.md`.
+- **Windows:** pasta pronta com `Veu das Cinzas.exe` (Electron), tela cheia e salvamento.
+
+## Testado
+
+- `tests/keys.py`: 46 verificações passam. `tests/historia.py`: abertura, guardião, lembrança, final e créditos em tempo real.
+- `tests/combos.py`: 196 combinações de classe e raça com 0, 3 e 5 pedaços da alma, e as 27 runas, sem erro.
+- A mesma pasta do Windows, na versão Linux, abre, joga e fecha.
+
+## Não testado
+
+- O `.exe` num Windows de verdade, placa de vídeo real e celular real.
+- O som foi medido (volume, sem estouro), mas não ouvido por uma pessoa.
+- A dificuldade com jogadores reais. As partidas automáticas às vezes param por falha do próprio robô, não do jogo.
+
+## Próximos passos sugeridos
+
+1. Ajustar a dificuldade com partidas suas.
+2. Assinatura digital do `.exe`, para tirar o aviso do Windows (é paga, depende de você).
+3. Mais variação de salas por bioma e um segundo guardião possível por andar.
+4. Página do jogo no itch.io.
+
+## Etapa anterior: personagens realistas e câmera
 
 **Personagens no mesmo padrão do cenário**
 - Saíram o contorno preto, a cor chapada e o traço no cenário. As formas dos bonecos foram mantidas.

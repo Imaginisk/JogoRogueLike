@@ -53,13 +53,14 @@ UI.cela=function(volta){ACT=[];const n=META.risco,g=Math.floor(n/5);this.open(th
  const fn=finale;finale=async function(k){ganhaRisco();META.risco+=5;return fn(k)};
  const mt=menuTitulo;menuTitulo=function(){mt();if(!META.runs)return;const e=document.createElement('button');e.className='mi';e.innerHTML=`<b>A cela</b><small>${META.risco} ${META.risco===1?'risco':'riscos'} para gastar em lembranças</small>`;e.onclick=()=>{audioOn();sfx('ui');UI.cela()};const R=$('#title .row');R.insertBefore(e,[...R.children].find(q=>/Opções/.test(q.textContent)))}}
 /* ---- equilíbrio (medido em partidas automáticas, ver PROGRESSO.md) ---- */
-{const mk=mkEnemy;mkEnemy=function(k,x,z,o={}){const e=mk(k,x,z,o),n=W.n;const L=G.loop||0;e.dmg*=e.boss?[1,.98,1.12,1.22,1.0][n]??1.0:[1.05,1.02,1.18,1.36,1.46][n]??1.46;e.hp=e.hpM*=e.boss?[1.1,1.3,1.75,2.35,2.3][n]??2.3:[1,1.08,1.3,1.6,1.85][n]??1.85;if(L){e.dmg*=1+L*.35;e.hp=e.hpM*=1+L*.6}return e}}
+{const mk=mkEnemy;mkEnemy=function(k,x,z,o={}){const e=mk(k,x,z,o),n=W.n;const L=G.loop||0;e.dmg*=e.boss?[1,.98,1.0,1.12,.9][n]??.9:[1.05,1.02,1.02,1.34,1.32][n]??1.32;e.hp=e.hpM*=e.boss?[1.1,1.3,1.75,2.35,2.3][n]??2.3:[1,1.08,1.3,1.6,1.85][n]??1.85;if(L){e.dmg*=1+L*.35;e.hp=e.hpM*=1+L*.6}return e}}
 /* ---- sons que faltavam ---- */
 {const ks=(n,f)=>{const o=window[n];return o};const m0=UI.menu,c0=UI.close,b0=breakPots;UI.menu=function(t,k){if(!k)amostra('abre',.5);m0.call(this,t,k)};UI.close=function(){if(!mo.classList.contains('hide'))amostra('fecha',.35);c0.call(this)};
  breakPots=function(x,z,r){const n=W.pots?.filter?.(p=>!p.dead&&!p.gone).length;b0(x,z,r);if(W.pots?.filter?.(p=>!p.dead&&!p.gone).length<n)amostra('vaso',.8,{x,z})};
  const gh=guardHit;guardHit=function(d,s,o){const v=P.sta,r=gh(d,s,o);if(P.sta<v)amostra('escudo',.9,{x:P.x,z:P.z});return r};
  const ec=UI.eco;UI.eco=function(i){amostra('pagina',.7);ec.call(this,i)};
  const st=status;status=function(e,s,t){const n=e.stt[s];st(e,s,t);if(!n)amostra({burn:'fogo',freeze:'gelo'}[s]||'',.35,{x:e.x,z:e.z})}}
-{const o=UI.open,g=goCamp;UI.open=function(...a){$('#dica').classList.add('nao');return o.apply(this,a)};const c=UI.close;UI.close=function(){c.call(this);if(G.st==='play')$('#dica').classList.remove('nao')};goCamp=function(l){$('#dica').classList.add('nao');g(l)};const s=startFloor;startFloor=function(n,q){$('#dica').classList.remove('nao','on');s(n,q)}}
+{const o=UI.open,g=goCamp;UI.open=function(...a){$('#dica').classList.add('nao');return o.apply(this,a)};const c=UI.close;UI.close=function(){c.call(this);if(G.st==='play')$('#dica').classList.remove('nao')};goCamp=function(l){$('#dica').classList.add('nao');$('#fala').classList.remove('on');g(l)};const s=startFloor;startFloor=function(n,q){$('#dica').classList.remove('nao','on');s(n,q)}}
 /* na sala do sino o prêmio vem no fim: os inimigos chamados não largam itens */
 {const d0=drop,k0=killE;let q=0;drop=function(k,x,z,v){if(q&&k!=='gold')return;d0(k,x,z,v)};killE=function(e){q=e.prova&&!e.boss?1:0;k0(e);q=0}}
+{const t=toTitle;toTitle=function(){$('#dica').classList.add('nao');$('#fala').classList.remove('on');$('#louco').style.opacity=0;t()}}

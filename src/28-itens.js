@@ -30,10 +30,13 @@ relampago:['do Relâmpago','amuleto','Rolar na hora certa solta um raio em cadei
 sorte:['da Sorte','amuleto','Baús trazem um item a mais.']};
 const temR=k=>!!P?.run?.has(k);
 const CORR='#7ad8ff';
+/* adjetivo no gênero e número da peça */
+const concorda=(b,a)=>{if(/^d[oa] /.test(a))return a;const w=b.split(' ')[0],f=/(a|as|lança|foice|maça)$/i.test(w)&&!/^(Mapa)$/.test(w)||/^Foice$/i.test(w),p=/s$/.test(w);if(f)a=a.replace(/o$/,'a');if(p)a=a.replace(/([ao])$/,'$1s').replace(/z$/,'zes').replace(/el$/,'éis').replace(/al$/,'ais');return a};
 {const m0=mkItem;mkItem=function(o={}){if(o.slot==='arma'&&!o.type||!o.slot&&Math.random()<.3)o={...o,slot:o.slot||'arma',type:o.type||(Math.random()<.85?pick(CLS[P.cls].wpn):undefined)};const it=m0(o),c=CLS[P.cls];if(it.rar<4){/* atributos que servem para esta classe */
   const ruim=k=>ATR[k]&&k!==c.main&&k!=='con'||k==='sumd'&&!usaInv()||k==='gold';for(const k of Object.keys(it.m))if(ruim(k)){const v=it.m[k];delete it.m[k];let n;const L=[c.main,'hp','crit','aspd','cdr','ls','armor','spell','dmg'].filter(q=>!it.m[q]);n=pick(L);const[a,b]=AFX[n];it.m[n]=Math.max(1,Math.round((a+rnd(b))*(1+(it.lv-1)*.22)))}
   /* menos linhas, números que se sentem */const L=Object.keys(it.m).filter(k=>k!=='armor'||it.slot!=='peito'&&it.slot!=='elmo'&&it.slot!=='botas');if(it.rar>=2&&L.length>it.rar-1)delete it.m[pick(L)];for(const k in it.m)if(!ATR[k])it.m[k]=k==='ls'?Math.round(it.m[k]*15)/10:Math.round(it.m[k]*(k==='armor'?1.25:1.75))}
-  if(o.run||it.rar>=2&&Math.random()<[0,0,.7,1,1][it.rar]||it.rar===1&&Math.random()<.12){const L=Object.keys(RUNA).filter(k=>RUNA[k][1]===it.slot);it.run=o.run||pick(L);it.n=(it.rar===4?it.n:it.n.split(',')[0].split(' ').slice(0,2).join(' ').replace(/ (de|do|da|dos|das|com)$/,'')+' '+RUNA[it.run][0])}return it};
+  {const f=Object.keys(it.m).find(k=>PRE[k]&&(k!=='armor'||Object.keys(it.m).length<2)),b=it.rar<4&&(it.slot==='arma'?VAR[it.type]?.find(v=>v[0]===it.sk)?.[1]:ARMK[it.slot]?.find(v=>v[1]===it.sk)?.[0]);if(b)it.n=b+(f&&it.rar?' '+concorda(b,PRE[f]):'')}
+  if(o.run||it.rar>=2&&Math.random()<[0,0,.7,1,0][it.rar]||it.rar===1&&Math.random()<.12){const L=Object.keys(RUNA).filter(k=>RUNA[k][1]===it.slot);it.run=o.run||pick(L);it.n=(it.rar===4?it.n:it.n.replace(/ (Cruel|Rúnic\w+|Afiad\w+|Letal|Velo\w+|Robust\w+|Etére\w+|Blindad\w+|Famint\w+|Ligeir\w+|Alad\w+|Incansáve\w+|Seren\w+|Soberan\w+|Avarent\w+|Lúcid\w+|Espinhos\w+|Crué\w+|Leta\w+|d[oa] \w+)$/,'')+' '+RUNA[it.run][0])}return it};
  const usaInv=()=>P.known?.some(i=>skRaw(i)?.fx?.some(f=>f.k==='sum'))||[0,1,2].some(i=>CLS[P.cls].sk[i].fx.some(f=>f.k==='sum'));
  const t0=itTxt;itTxt=i=>t0(i)+(i.run?`<b class="run">${RUNA[i.run][2]}</b>`:'');
  const rc=recompute;recompute=function(f){rc(f);const S=P.run||(P.run=new Set());if(!(S instanceof Set))P.run=new Set();P.run.clear();for(const s in P.eq)if(P.eq[s]?.run)P.run.add(P.eq[s].run)}}

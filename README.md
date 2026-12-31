@@ -2,12 +2,13 @@
 
 Roguelike 3D de masmorra, fantasia sombria, câmera isométrica em perspectiva. Roda no navegador (computador e celular), em JavaScript com three.js, sem servidor e sem APIs pagas.
 
-**Estado atual: descida completa de cinco andares, com acampamento entre eles.** Veja `PROGRESSO.md`.
+**Estado atual: jogo completo do menu aos créditos, com história, cinco guardiões e três finais.** Veja `PROGRESSO.md` e `CREDITOS.md`.
 
 ## Jogar
 
 - `dist/VeuDasCinzas.html`: arquivo único, abra com dois cliques. Funciona sem internet.
 - `dist/web/`: mesma coisa em arquivos separados, para hospedar (GitHub Pages, por exemplo).
+- **Windows:** baixe o zip em Releases, extraia e abra `Veu das Cinzas.exe`. F11 alterna a tela cheia.
 
 | Ação | Teclado | Celular |
 |---|---|---|
@@ -21,6 +22,7 @@ Roguelike 3D de masmorra, fantasia sombria, câmera isométrica em perspectiva. 
 | Travar mira | Q | automático |
 | Interagir | E | toque no aviso |
 | Mochila / ficha | Tab / N | mochila |
+| Pausa e opções | Esc | mochila, aba Controles |
 
 O mouse é opcional: clique ataca na direção do cursor, botão direito defende. A roda do mouse ou as teclas − e + mudam a distância da câmera.
 
@@ -30,6 +32,13 @@ O mouse é opcional: clique ataca na direção do cursor, botão direito defende
 ./build.sh                                   # junta src/ em dist/
 python3 tools/gen_pack.py  <pasta do pacote>  # refaz src/10-pack.js
 python3 tools/pack_textures.py <pasta do pacote>
+python3 tools/pack_som.py <pasta dos sons>    # refaz src/08-amostras.js
+```
+
+Versão para Windows: baixe `electron-vXX-win32-x64.zip` das releases do Electron, salve como `win.zip` numa pasta, rode `npm i resedit` em outra e depois:
+
+```
+VEU_NM=<pasta do resedit> python3 tools/desktop.py <pasta do win.zip> <saida>
 ```
 
 ## Pastas
@@ -48,8 +57,14 @@ python3 tools/pack_textures.py <pasta do pacote>
 - `src/21-bonecos.js`: corpos de heróis, raças, inimigos e guardiões.
 - `src/22-regras.js`: vigor e desistência dos inimigos, dificuldade por andar, tentativas e desgaste da alma.
 - `src/23-arte2d.js`: capa e retratos 2D em SVG.
-- `src/24-som.js`: trilha gerada em tempo real e efeitos sonoros.
-- `tests/`: `keys.py` (controles e fluxo), `bot2.py` (joga a descida inteira), `andares.py` e `passagem.py` (conferem os andares gerados), `shot.py` (prints), `som.py` (mede volume e brilho da trilha).
-- `docs/prints-realistas/`: prints reais desta etapa. `docs/prints-bonecos/`, `docs/prints-andares/` e `docs/prints/`: etapas anteriores.
+- `src/08-amostras.js`: gravações CC0 de instrumentos e efeitos. `src/24-som.js`: trilha tocada em tempo real com elas.
+- `src/25-quadros.js`: as 13 ilustrações da história. `src/26-historia.js`: cenas, falas, absorção dos guardiões, poderes, finais, menu, opções e créditos.
+- `src/27-mente.js`: loucura (vultos, bordas, sussurros) e cozinha por qualidade.
+- `src/28-itens.js`: 27 runas, comparação de itens e a barraca da Mirela.
+- `src/29-jornada.js`: sala do sino, dicas, a cela (melhorias entre partidas) e equilíbrio.
+- `src/30-rosto.js`: casca, rosto pintado, cabelo, barba, elmos e retratos das conversas.
+- `desktop/`: janela da versão para Windows.
+- `tests/`: `keys.py` (controles e fluxo), `bot2.py` (joga a descida inteira), `andares.py` e `passagem.py` (conferem os andares gerados), `shot.py` (prints), `som.py` (mede volume e brilho da trilha), `historia.py` (abertura, guardião, finais e créditos), `combos.py` (196 combinações e 27 runas), `medir.py` e `resumo.py` (jogam sozinhos e medem dificuldade, itens e economia).
+- `docs/prints-jogo/`: prints reais desta etapa. `docs/prints-realistas/`, `docs/prints-bonecos/`, `docs/prints-andares/` e `docs/prints/`: etapas anteriores.
 
-Bibliotecas: three.js (MIT), ícones Lucide (ISC), fontes Grenze Gotisch e Alegreya Sans (OFL).
+Autores e licenças de tudo que veio de fora: `CREDITOS.md`.
