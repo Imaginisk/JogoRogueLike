@@ -26,7 +26,7 @@
 ## Testado
 
 - `tests/keys.py`: 24 verificações de teclado, mouse e toque, todas passam.
-- `tests/bot.py`: as 14 classes venceram a sala com o robô atento. Com o robô desatento, 3 de 6 morreram no chefe.
+- `tests/bot.py`: com o robô atento, 13 das 14 classes venceram a sala; o Ranger morreu com o chefe em 10% de vida. Com o robô desatento, 3 de 6 morreram no chefe.
 - Todas as raças com 3 classes e todas as classes montadas sem erro.
 - Versão única e versão web abrem sem erro.
 
