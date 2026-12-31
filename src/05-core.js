@@ -29,7 +29,7 @@ function recompute(full){const c=CLS[P.cls],m={};const add=o=>{if(o)for(const k 
  for(const b of P.has){const B=BOON[b];add(B[4]);if(B[5])P.proc.push(...B[5])}
  {const R=RACE[P.race];if(R){add(R.m);if(R.pr)P.proc.push(R.pr)}}
  if(P.sub>=0){const s=c.sub[P.sub];add(s[2]);if(P.lv>=7)add(s[2]);if(s[4])P.proc.push(...s[4])}
- for(const b of P.buffs)add(b.m);if(P.aff)add(P.aff.m);add(P.nm);add(P.meal?.m);add(P.prep?.m);
+ for(const b of P.buffs)add(b.m);if(P.aff)add(P.aff.m);add(P.nm);add(P.cm);add(P.meal?.m);add(P.prep?.m);
  P.m=m;const g=k=>m[k]||0,A=P.A={};for(const k in ATR)A[k]=P.at[k]+g(k);
  const oh=P.hpM,om=P.mnM;P.hpM=Math.round((62+A.con*7+P.lv*6)*(1+g('hp')/100));P.stM=Math.round(78+A.con*2+A.des*2);P.mnM=Math.round((36+A.int*4+A.car*2+P.lv*2)*(1+g('mana')/100));
  if(full||!oh){P.hp=P.hpM;P.sta=P.stM;P.mn=P.mnM}else{if(P.hpM>oh)P.hp+=P.hpM-oh;P.hp=Math.min(P.hp,P.hpM);if(P.mnM>om)P.mn+=P.mnM-om;P.mn=Math.min(P.mn,P.mnM)}

@@ -322,7 +322,7 @@ const FLO=[
 /* Ecos: fragmentos do mistério. Ficam guardados entre partidas. */
 const ECO=[
 ['Arranhão na parede','“Dia 1. Ele diz que é para o meu bem. Ele tem a minha voz.”'],
-['Balde virado','Contaram 4.112 riscos na parede. O último ainda está úmido. Seu dedo está sujo de cal.'],
+['Balde virado','Os riscos da parede passam de três mil. O último ainda está úmido. Seu dedo está sujo de cal.'],
 ['Chave quebrada','A chave quebrou por dentro da fechadura. Quem estava trancado não queria sair.'],
 ['Berço de costelas','Há um nome entalhado no berço. Você consegue ler, mas não consegue repetir em voz alta.'],
 ['Carta não enviada','“Se eu esquecer, não me contem. Se eu perguntar, mintam. Se eu descer, me parem.”'],

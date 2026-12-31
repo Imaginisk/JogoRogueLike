@@ -67,7 +67,7 @@ toTitle=function(){const old=P?.rig;clearFloor();if(old)scene.remove(old.g);if(O
 toPick=function(){if(G.st!=='title')toTitle();for(const e of En)scene.remove(e.rig.g);En=[];G.st='pick';G.t=0;show('#title',0);show('#hud',0);show('#pick',1);$('#touch').classList.remove('on');drawPick(pc)};
 swapRig=function(cls){const o=P.rig;heroPose(cls);P.rig=o;setRig();setWeapon(P.rig,CLS[cls].wpn[0],null);if(P.rig.fire)P.rig.fire.visible=false;const R=RACE[pr];P.rig.g.scale.set(R.w||R.s||1,R.s||1,R.w||R.s||1);P.rig.g.position.set(P.x,P.y,P.z)};
 {const eq=equipLook;equipLook=function(){const w=P.eq.arma;if(P.rig.kind==='hum')setWeapon(P.rig,w?w.type:null,w&&w.rar>0?RCOL[w.rar]:null,w?w.sk:'');const f=P.rig.fire;if(f)f.visible=!w||!['arco','besta','alaude','tomo'].includes(w.type)}}
-newRun=function(cls,race=pr){const o=P?.rig;P=newPlayer(cls,race);P.rig=o;recompute(1);if(Orb){scene.remove(Orb.g);Orb=null}G.loop=0;G.ord=null;begin();startFloor(0,Math.floor(Math.random()*1e9));later(3.4,()=>toast('Há um corpo ao seu lado. Reviste.','#c9a25c'))};
+newRun=function(cls,race=pr){const o=P?.rig;P=newPlayer(cls,race);P.rig=o;recompute(1);if(Orb){scene.remove(Orb.g);Orb=null}G.loop=0;G.ord=null;begin();startFloor(0,Math.floor(Math.random()*1e9));later(3.4,()=>P.eq.arma||toast('Há um corpo ao seu lado. Reviste.','#c9a25c'))};
 {const bg=begin;begin=function(){bg();G.dist=ISO.dist;$('#touch').classList.toggle('on',TCH)}}
 save=function(){};
 /* ---- mouse ---- */

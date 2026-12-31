@@ -1,0 +1,9 @@
+/* ===== UMA SÓ DIREÇÃO DE ARTE: elmos vazios, brasa viva no lugar de losango, miniaturas claras ===== */
+/* ninguém no Véu tem rosto: dentro do elmo inimigo há escuro e dois olhos acesos */
+let ELMV=0;
+{const h0=helm2;helm2=function(b,m,g,o={}){const q=FQ;h0(b,m,g,o);if(!ELMV)return;FQ=q;ell(b,[0,HY-.02,-.005],[.300,.318,.290],'#0a060c',0,{nu:14,nv:24});for(const s of[-1,1]){ell(b,[s*.112,HY+.012,.268],[.056,.027,.030],o.e||'#ffb43c',4,{nu:7,nv:14,rz:s*.30});ell(b,[s*.106,HY+.012,.288],[.026,.013,.016],'#fff6dc',4,{nu:6,nv:10,rz:s*.30})}};
+ const vb=v2Body;v2Body=function(S){const o=ELMV;ELMV=S.cl&&S.cl.armor==='plate'?1:0;if(S.cl?.armor==='plate')CHAP=0;const r=vb(S);ELMV=o;return r}}
+/* a centelha (altares, ecos, saídas): núcleo redondo que respira, sem quinas */
+const CENT={};const centM=c=>CENT[c]||(CENT[c]=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:UT,c:{value:new T.Color(c)}},vertexShader:'varying vec3 n,v,p;uniform float uT;void main(){p=position;vec3 q=position*(1.+.10*sin(uT*3.+position.y*16.)+.07*sin(uT*4.3+position.x*19.));q.y*=1.25+.12*sin(uT*2.2);n=normalMatrix*normal;vec4 m=modelViewMatrix*vec4(q,1.);v=-m.xyz;gl_Position=projectionMatrix*m;}',fragmentShader:'varying vec3 n,v,p;uniform vec3 c;uniform float uT;'+GN+'void main(){float f=abs(dot(normalize(n),normalize(v)));float k=ns(p.xy*9.+vec2(0.,-uT*1.6));gl_FragColor=vec4(mix(c*1.25,mix(c,vec3(1.),.62)*1.5,smoothstep(.6,1.05,f+k*.25)),smoothstep(.0,.45,f));}'}));
+glowOrb=function(x,z,col,y=1.2,s=1.6){const m=new T.Mesh(cached('centelha',()=>new T.SphereGeometry(.17,20,16)),centM(col));m.userData.keep=1;const q=new T.Sprite(sprMat(col,.42));q.scale.setScalar(s);m.add(q);m.position.set(x,gy(x,z)+y,z);worldG.add(m);W.spin=W.spin||[];W.spin.push(m);W.cent=(W.cent||[]);W.cent.push([m,y,rnd(6)]);return m};
+{const u=updWorld;updWorld=function(dt){u(dt);for(const[m,y,p]of W.cent||[])m.position.y=gy(m.position.x,m.position.z)+y+Math.sin(G.t*1.7+p)*.09}}
