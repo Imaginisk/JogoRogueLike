@@ -58,7 +58,7 @@ function inkMat(o={}){const m=new T.MeshStandardMaterial({vertexColors:!o.map,si
  #include <opaque_fragment>
  gl_FragColor.a=${o.p?'gl_FragColor.a':'.5'};`)};m.customProgramCacheKey=()=>'real'+M+(o.extra||'');return m}
 const INK=inkMat(),INKH=inkMat({extra:'outgoingLight=outgoingLight*1.35+vec3(.20,.045,.018);'}),INKG=inkMat({p:{transparent:true,opacity:.6},extra:'outgoingLight=mix(outgoingLight,vec3(.10,.30,.28)*(.25+fr*2.4),.7);'}),INKS=inkMat({p:{transparent:true,opacity:.32,depthWrite:false}}),
-/* corpo do herói: veias do Véu, mais fortes a cada pedaço de alma */INKP=inkMat({extra:'if(uVeu>0.){float a=texture2D(uTG,vLP.xy*.62+vLP.z*.37).r,b=texture2D(uTG,vLP.zy*.9+.3).g;float v=smoothstep(.05,.0,abs(a-.5))*smoothstep(.62-uVeu*.34,.80-uVeu*.34,b+.18);float pu=.55+.45*sin(uT*2.2+vLP.y*5.);outgoingLight=mix(outgoingLight,outgoingLight*.55,v*uVeu*.6)+uVC*v*pu*(.35+uVeu*1.7);}'});
+/* corpo do herói: veias do Véu, mais fortes a cada pedaço de alma */INKP=inkMat({extra:'if(uVeu>0.){float a=texture2D(uTG,vLP.xy*.62+vLP.z*.37).r,b=texture2D(uTG,vLP.zy*.9+.3).g;float v=smoothstep(.05,.0,abs(a-.5))*smoothstep(.62-uVeu*.34,.80-uVeu*.34,b+.18);float pu=.55+.45*sin(uT*2.2+vLP.y*5.);outgoingLight=mix(outgoingLight,outgoingLight*.55,v*uVeu*.6)+uVC*v*pu*(.16+uVeu*.55);}'});
 MATB=INK;
 flash=function(r,on){for(const x of r.ms)x.material=on?INKH:x.userData.mt||r.mat};
 const inkOn=o=>o;
