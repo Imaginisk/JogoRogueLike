@@ -16,7 +16,7 @@ HOOK="""()=>{window.TM={fl:[],ev:[]};let F=null;const nf=()=>F={and:G.floor+1,bi
  const st=step;step=function(dt){st(dt);if(!F||G.st!=='play')return;if(G.boss)F.bossT+=dt;if(P.hp<P.hpM*.35)F.lowT+=dt;if(En.some(q=>alive(q)&&(q.st==='chase'||q.st==='atk')))F.luta+=dt;F.dur=(F.dur||0)+dt;F.ouro=P.gold;F.mat={...P.mat};F.cons={...P.cons};F.bag=P.bag.length;F.eq=Object.fromEntries(Object.entries(P.eq).map(([a,b])=>[a,b&&[b.rar,b.up]]));F.boons=P.boons.slice();F.sub=P.sub;F.fome1=P.fome;F.cans1=P.cans;F.str1=100-P.luc;F.kn=P.known.length}}"""
 async def one(b,c,r,seed):
     pg=await b.new_page(viewport={'width':320,'height':200});pg.set_default_timeout(600000);err=[];pg.on('pageerror',lambda e:err.append(str(e)[:200]))
-    await pg.add_init_script("window.requestAnimationFrame=f=>1;window.__M=22");await pg.goto('file:///home/claude/veu-das-cinzas/dist/VeuDasCinzas.html');await pg.wait_for_timeout(2500);await pg.evaluate(HOOK)
+    await pg.add_init_script("window.requestAnimationFrame=f=>1;window.__M=38");await pg.goto('file:///home/claude/veu-das-cinzas/dist/VeuDasCinzas.html');await pg.wait_for_timeout(2500);await pg.evaluate(HOOK)
     try:t=await pg.evaluate(RUN,[c,r,seed,ERR])
     except Exception as e:t='FALHA '+str(e)[:300]
     fl=await pg.evaluate('TM.fl');end=t.strip().split('\n')[-1][:160];await pg.close();return {'cls':c,'race':r,'seed':seed,'fim':end,'fl':fl,'err':err,'log':t}
