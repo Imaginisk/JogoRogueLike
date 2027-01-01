@@ -14,7 +14,7 @@ async def main():
         while await ev('CENA.on') and n<40:
             await g.keyboard.press('Space');await W(420);n+=1
             if n in(5,9,13,17):await W(1300);await g.screenshot(path=f'{O}/ab{n}.png')
-        await W(1500);ok(f'abertura termina no jogo ({n} toques)',await ev("G.st==='play'&&!G.pause"))
+        await W(1500);ok(f'abertura termina no Limiar ({n} toques)',await ev("G.st==='play'&&!G.pause&&!!W.limiar"));await g.screenshot(path=O+'/limiar.png');await ev("newRun('guerreiro','humano')");await W(800)
         await ev("P.eq.arma=mkItem({slot:'arma',type:'espada',rar:2,first:1});recompute();equipLook();for(const e of En)if(!e.boss)e.gone=1;P.x=W.bc.x;P.z=W.bc.z+4;updNav(1);snapCam()");await W(2500)
         ok('guardião acorda',await ev("!!G.boss"));a0=await ev("P.at.for");await ev("G.boss.hp=1;hurtE(G.boss,50,{raw:1})")
         for i in range(60):

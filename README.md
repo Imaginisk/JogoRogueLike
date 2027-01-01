@@ -2,7 +2,7 @@
 
 Roguelike 3D de masmorra, fantasia sombria, câmera isométrica em perspectiva. Roda no navegador (computador e celular), em JavaScript com three.js, sem servidor e sem APIs pagas.
 
-**Estado atual: jogo completo do menu aos créditos, com história, cinco guardiões e três finais.** Veja `PROGRESSO.md` e `CREDITOS.md`.
+**Estado atual: campanha completa.** Cada descida começa e termina no Limiar, um lugar em 3D onde o progresso fica. São oito chegadas à porta até o final, com nove guardiões, um chefe final e três finais. Veja `PROGRESSO.md` e `CREDITOS.md`.
 
 ## Jogar
 
@@ -25,6 +25,14 @@ Roguelike 3D de masmorra, fantasia sombria, câmera isométrica em perspectiva. 
 | Pausa e opções | Esc | mochila, aba Controles |
 
 O mouse é opcional: clique ataca na direção do cursor, botão direito defende. A roda do mouse ou as teclas − e + mudam a distância da câmera.
+
+## Como a campanha avança
+
+1. Você acorda no **Limiar**, fala com quem mora lá, gasta o que juntou e desce a escada.
+2. A descida tem cinco andares sorteados. Do segundo em diante, um tenente guarda o selo da sala do guardião.
+3. Se você cair, volta para a cela com riscos (melhorias), brasas (forja) e parte do ouro (mantimentos).
+4. Se vencer os cinco andares, prende **um pedaço da alma** na porta. Rosto, força e poder daquele pedaço ficam para sempre, e a masmorra cresce.
+5. Com os cinco presos, a Casca se levanta no fim do caminho. É preciso quebrá-la três vezes para a porta abrir.
 
 ## Montar
 
@@ -58,13 +66,19 @@ VEU_NM=<pasta do resedit> python3 tools/desktop.py <pasta do win.zip> <saida>
 - `src/22-regras.js`: vigor e desistência dos inimigos, dificuldade por andar, tentativas e desgaste da alma.
 - `src/23-arte2d.js`: capa e retratos 2D em SVG.
 - `src/08-amostras.js`: gravações CC0 de instrumentos e efeitos. `src/24-som.js`: trilha tocada em tempo real com elas.
-- `src/25-quadros.js`: as 13 ilustrações da história. `src/26-historia.js`: cenas, falas, absorção dos guardiões, poderes, finais, menu, opções e créditos.
+- `src/25-quadros.js`: as 15 ilustrações da história. `src/26-historia.js`: cenas, falas, absorção dos guardiões, poderes, finais, menu, opções e créditos.
 - `src/27-mente.js`: loucura (vultos, bordas, sussurros) e cozinha por qualidade.
 - `src/28-itens.js`: 27 runas, comparação de itens e a barraca da Mirela.
 - `src/29-jornada.js`: sala do sino, dicas, a cela (melhorias entre partidas) e equilíbrio.
 - `src/30-rosto.js`: casca, rosto pintado, cabelo, barba, elmos e retratos das conversas.
+- `src/24b-cenas.js`: ilustrações prontas das cenas, gerado por `tools/pack_cenas.py` a partir de `assets/cutscenes/`. Vazio, o jogo usa os desenhos de `src/25-quadros.js`.
+- `src/31-arte.js`: ajustes para manter uma só direção de arte (elmos vazios, centelhas).
+- `src/32-campanha.js`: chegadas, trancas, parede da cela, nós do Véu, encomendas, dificuldade por ato, a Casca.
+- `src/33-salas.js`: guardiões e inimigos novos, forma desperta, tenentes, duelo, ninho, emboscada, escolha e fonte.
+- `src/34-limiar.js`: o Limiar em 3D, porta, espelho, diário, forja, barraca.
+- `src/35-gente.js`: conversas de quem mora no Limiar e o menu inicial.
 - `desktop/`: janela da versão para Windows.
-- `tests/`: `keys.py` (controles e fluxo), `bot2.py` (joga a descida inteira), `andares.py` e `passagem.py` (conferem os andares gerados), `shot.py` (prints), `som.py` (mede volume e brilho da trilha), `historia.py` (abertura, guardião, finais e créditos), `combos.py` (196 combinações e 27 runas), `medir.py` e `resumo.py` (jogam sozinhos e medem dificuldade, itens e economia).
-- `docs/prints-jogo/`: prints reais desta etapa. `docs/prints-realistas/`, `docs/prints-bonecos/`, `docs/prints-andares/` e `docs/prints/`: etapas anteriores.
+- `tests/`: `campanha.py` (campanha inteira, da primeira cela ao final), `campanha_bot.py` (robô que joga a campanha e mede tempo e quedas), `salas.py` (selos e salas alcançáveis), `keys.py` (controles e fluxo), `bot2.py` (joga a descida inteira), `andares.py` e `passagem.py` (conferem os andares gerados), `shot.py` (prints), `som.py` (mede volume e brilho da trilha), `historia.py` (abertura, guardião, finais e créditos), `combos.py` (196 combinações e 27 runas), `medir.py` e `resumo.py` (jogam sozinhos e medem dificuldade, itens e economia).
+- `docs/prints-limiar/`: prints reais desta etapa. `docs/prints-jogo/`: etapa anterior. `docs/prints-realistas/`, `docs/prints-bonecos/`, `docs/prints-andares/` e `docs/prints/`: etapas anteriores.
 
 Autores e licenças de tudo que veio de fora: `CREDITOS.md`.

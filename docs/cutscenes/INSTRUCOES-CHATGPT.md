@@ -176,45 +176,10 @@ Aparecem quando um guardião cai. A ordem das três do meio muda a cada partida,
 
 ## Colocar no jogo
 
-Para quem mexer no código, ChatGPT com acesso ao repositório ou Claude. As imagens podem chegar aos poucos: a cena que ainda não tem arquivo continua com o desenho atual.
+O encaixe já está pronto. As imagens podem chegar aos poucos: a cena sem arquivo continua com o desenho atual.
 
 1. Salve as imagens em `assets/cutscenes/` com os nomes acima (`.png`, `.jpg` ou `.webp`).
+2. Rode `python3 tools/pack_cenas.py` (precisa de Pillow) e depois `./build.sh`.
+3. Abra o jogo, vá ao diário no Limiar, aba Lembranças, e reveja as cenas.
 
-2. Crie `tools/pack_cenas.py`. Precisa de Pillow (`pip install pillow`):
-
-```python
-"""Corta para 16:9, comprime e junta as cutscenes em src/31-cenas.js"""
-import base64, glob, io, json, os
-from PIL import Image
-IDS = 'leito queda partida cela descida maos voz olhos coracao nome volta trono devolucao aurora'.split()
-os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-out = {}
-for i in IDS:
-    f = [p for e in ('png', 'jpg', 'jpeg', 'webp') for p in glob.glob(f'assets/cutscenes/{i}.{e}')]
-    if not f:
-        print('falta', i); continue
-    im = Image.open(f[0]).convert('RGB'); w, h = im.size
-    if w * 9 > h * 16: n = h * 16 // 9; im = im.crop(((w - n) // 2, 0, (w - n) // 2 + n, h))
-    else: n = w * 9 // 16; im = im.crop((0, (h - n) // 2, w, (h - n) // 2 + n))
-    b = io.BytesIO(); im.resize((1600, 900), Image.LANCZOS).save(b, 'WEBP', quality=82, method=6)
-    out[i] = 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
-    print(i, len(b.getvalue()) // 1024, 'KB')
-open('src/31-cenas.js', 'w').write('const CENAS_IMG=' + json.dumps(out) + ';')
-```
-
-3. Em `tools/build.py`, na lista `N`, coloque `'31-cenas'` logo antes de `'25-quadros'`.
-
-4. Em `src/25-quadros.js`, troque a última linha (a que começa com ` const C={};return{get:`) por:
-
-```js
- const C={},VZ='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';Q.devolucao=Q.partida;
- return{get:id=>C[id]||(C[id]=CENAS_IMG[id]?[CENAS_IMG[id],VZ,VZ]:Q[id]().map(im)),ids:Object.keys(Q)}})();
-```
-
-O jogo espera três camadas por cena. As duas vazias (`VZ`) mantêm isso funcionando com uma imagem só.
-
-5. Em `src/26-historia.js`, no final `devolve` de `FINAIS`, troque `q:'partida'` por `q:'devolucao'`. **Só ali:** a abertura continua com `partida`.
-
-6. Rode `python3 tools/pack_cenas.py` e depois `./build.sh`. Abra `dist/VeuDasCinzas.html` e confira a abertura em "Rever a abertura", no menu.
-
-7. Acrescente em `CREDITOS.md` e em `CRED` (`src/26-historia.js`) que as ilustrações da história foram feitas com o ChatGPT. Hoje os créditos dizem que são do Claude.
+Há uma cena a mais desde a primeira versão deste guia: `espelho`. À esquerda, o pai de costas, de capa e capuz. À direita, a Casca de frente: corpo de porcelana cor de osso, rachado, com uma luz azul fina por dentro e só dois olhos pretos pintados. Entre os dois, a porta com o fio de luz dourada.

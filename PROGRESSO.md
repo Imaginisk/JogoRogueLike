@@ -1,6 +1,50 @@
 # Progresso
 
-Última atualização: 31/12/2026. Etapa atual: **jogo completo, do menu aos créditos, com versão para Windows. Aguardando avaliação.** Branch: `jogo-completo`.
+Última atualização: 31/12/2026. Etapa atual: **campanha completa com o Limiar (versão 1.0). Aguardando avaliação.** Branch: `lobby-e-campanha`, já em `main`.
+
+## Nesta etapa: o Limiar e a campanha
+
+- **Limiar:** lugar em 3D onde o herói sempre acorda. Cela com a parede riscada, porta de cinco trancas, forja, espelho, biblioteca com diário, barraca, boneco de treino, braseiro e a escada. Flores crescem entre as pedras conforme a história avança.
+- **Campanha de oito chegadas:** em cada uma das cinco primeiras, um pedaço da alma fica preso para sempre, com rosto, atributos e poder. Nas três últimas, o chefe final é a Casca: o corpo que o herói largou, de porcelana rachada, com a classe e a raça dele.
+- **O que fica entre as descidas:** 18 melhorias na parede (43 níveis), forja com três níveis e runa à escolha, mantimentos, encomendas com objetivo e sete nós que deixam a descida mais difícil e mais generosa.
+- **Gente:** seis moradores chegam aos poucos, com 45 conversas em ordem e um fim para cada história.
+- **Masmorra:** cresce a cada pedaço preso. Salas novas: duelo, ninho, emboscada, escolha e fonte. Do segundo andar em diante, um tenente guarda o selo do guardião.
+- **Guardiões:** um segundo possível nos quatro primeiros andares, mais a forma "de olhos abertos" a partir da terceira chegada. Cinco inimigos novos.
+- **Direção de arte:** elmos inimigos agora têm escuro e olhos acesos no lugar de rosto; goblin e saqueador usam casca; chamas de vela e centelhas perderam as quinas; livros deixaram de brilhar; miniaturas de item com exposição automática. Cena do coração refeita e duas cenas novas.
+- **Encaixe para ilustrações:** `assets/cutscenes/` mais `tools/pack_cenas.py`. Nenhuma imagem do ChatGPT chegou ao repositório até agora.
+
+## Duração
+
+Medida com um robô que joga a campanha inteira (`tests/campanha_bot.py`) e conta só o tempo de ação, sem menus, conversas ou cenas.
+
+| Robô | Resultado |
+|---|---|
+| Erra 85% das esquivas (bárbaro) | 7 descidas medidas, nenhuma derrota, 2,8 h só de ação até a segunda vitória sobre a Casca. Cada descida: 18 a 29 min |
+| Erra 97% das esquivas (mago) | final em 14 descidas, 4 derrotas e uma em que o robô travou, cerca de 5 h só de ação. Cada descida completa: 20 a 33 min |
+
+O robô anda pelo caminho mais curto, não lê, não hesita e não para para escolher item. Uma pessoa leva bem mais por descida e cai mais. A estimativa para o primeiro final é de **10 a 14 horas** na dificuldade Cinzas. É estimativa, não medição com jogadores.
+
+## Testado nesta etapa
+
+- `tests/campanha.py`: da primeira cela ao final e de volta ao Limiar, sem erro.
+- `tests/keys.py`, `tests/historia.py` e `tests/combos.py` (196 combinações e 27 runas) passam.
+- `tests/salas.py`: 70 andares, 56 selos, nenhum tenente, guardião ou sala inalcançável. `tests/passagem.py`: 120 andares com o corpo mais largo, nada bloqueado.
+- Partida guardada da versão anterior entra na campanha e mantém as melhorias.
+
+## Não testado
+
+- O `.exe` num Windows de verdade, placa de vídeo e celular reais, som ouvido por alguém, dificuldade com jogadores.
+- O robô às vezes se enrola e para. Essas descidas não contam como derrota.
+
+## Próximos passos sugeridos
+
+1. Jogar as três primeiras descidas e dizer onde a dificuldade incomoda.
+2. Colocar as ilustrações das cenas.
+3. Um quarto conjunto de salas por bioma e música própria para a Casca em cada luta.
+
+---
+
+# Etapa anterior (versão 0.9)
 
 ## O que a análise mostrou
 
