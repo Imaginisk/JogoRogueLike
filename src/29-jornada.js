@@ -13,17 +13,17 @@ function updProva(dt){const v=W.prova;if(!v||v.fim)return;if(P.st==='dead'){for(
 /* sinais no mapa: o jogador escolhe para onde ir */
 {const m0=HUD.map;HUD.map=function(){m0.call(this);if(!W.grid)return;const c=mapC,S=316,k=S/2/21,f=[Math.sin(G.yaw),Math.cos(G.yaw)];for(const p of W.pois){if(p.k==='segredo'&&!W.found)continue;const R=W.L.rooms.find(q=>q.ci*CS===p.x&&q.cj*CS===p.z);if(!R||!R.cells.some(([i,j])=>W.seen.has(ck(i+2000,j+2000))))continue;const L={tesouro:['#f0d48a','T'],mercado:['#ffc060','$'],npc:['#8ac4f0','?'],altar:['#c987e8','+'],fogo:['#ff9a4a','F'],prova:['#c9a8ff','S'],segredo:['#f0d48a','!']}[p.k];if(!L)continue;let dx=p.x-P.x,dz=p.z-P.z,x=(-dx*f[1]+dz*f[0])*k,y=-(dx*f[0]+dz*f[1])*k;const d=Math.hypot(x,y);if(d<30)continue;if(d>S/2-24){x*=(S/2-24)/d;y*=(S/2-24)/d}c.font='800 26px "Alegreya Sans",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='#0a0708';c.strokeText(L[1],S/2+x,S/2+y);c.fillStyle=L[0];c.fillText(L[1],S/2+x,S/2+y)}}}
 /* ---- dicas: aparecem quando fazem sentido, uma vez na vida ---- */
-const K=(...k)=>k.map(q=>`<kbd>${q}</kbd>`).join(' ');
+const K=(...k)=>k.map(q=>`<kbd>${nomeK(q)}</kbd>`).join(' ');
 const DIC={
-andar:[()=>TCH?'Arraste o lado esquerdo da tela para andar.':`${K('←','↑','↓','→')} para andar.`,()=>G.t0F>2,()=>hyp(P.vx,P.vz)>1],
+andar:[()=>TCH?'Arraste o lado esquerdo da tela para andar.':PAD.on?'Alavanca esquerda para andar.':`${K('↑','←','↓','→')} para andar.`,()=>G.t0F>2,()=>hyp(P.vx,P.vz)>1],
 corpo:[()=>TCH?'Chegue perto do corpo e toque no botão de interagir.':`Chegue perto do corpo caído e aperte ${K('E')}.`,()=>!P.eq.arma&&G.t0F>7,()=>!!P.eq.arma],
 bater:[()=>TCH?'Toque na espada para bater. Segure para continuar.':`${K('Espaço')} para bater. Segure para continuar batendo.`,()=>P.eq.arma&&perto(7),()=>P.combo>2],
-rolar:[()=>TCH?'O chão ficou vermelho: saia dali ou role.':`O chão ficou vermelho: saia dali ou role com ${K('Shift')}.`,()=>En.some(e=>alive(e)&&e.act&&hyp(e.x-P.x,e.z-P.z)<6),()=>P.st==='roll'],
+rolar:[()=>TCH?'O chão acendeu: saia dali ou role.':`O chão acendeu: saia dali ou role com ${K('Shift')}.`,()=>En.some(e=>alive(e)&&e.act&&hyp(e.x-P.x,e.z-P.z)<6),()=>P.st==='roll'],
 habil:[()=>TCH?'A habilidade gasta éter, o globo azul. Toque no ícone dela.':`${K(SKK[0])} usa a habilidade. Ela gasta éter, o globo azul.`,()=>perto(8)&&P.kills>0&&P.mn>skillAt(0)?.c,()=>P.st==='cast'],
 vigor:[()=>'A barra amarela é o seu vigor. Vazia, você não bate nem rola. Os inimigos têm uma igual: bata quando eles ofegarem.',()=>P.sta<14,()=>P.sta>P.stM*.8],
 frasco:[()=>TCH?'Toque no frasco para se curar.':`${K('F')} bebe um frasco de cura. Beba longe dos inimigos.`,()=>P.hp<P.hpM*.5&&P.flask>0,()=>P.st==='drink'],
 pesado:[()=>TCH?'O golpe pesado quebra a guarda de escudos.':`${K('S')} é o golpe pesado. Quebra a guarda e derruba escudos.`,()=>P.kills>3&&perto(6),()=>P.heavy],
-defesa:[()=>TCH?'Segure o escudo para defender. No instante do golpe, você apara e atordoa.':`Segure ${K('Ctrl')} para defender. No instante do golpe, você apara e atordoa.`,()=>P.kills>6&&perto(6),()=>P.guard],
+defesa:[()=>TCH?'Segure o escudo para defender. No instante do golpe, você apara, atordoa e ganha um contragolpe.':`Segure ${K('Ctrl')} para defender. No instante do golpe, você apara, atordoa e ganha um contragolpe.`,()=>P.kills>6&&perto(6),()=>P.guard],
 mochila:[()=>TCH?'Você achou algo melhor. Abra a mochila.':`Você achou algo melhor. ${K('Tab')} abre a mochila.`,()=>P.melhor&&!P.fight,()=>G.pause],
 comida:[()=>'Isso é comida. Cozinhe no acampamento: prato bem feito acalma a mente e fortalece o próximo andar.',()=>Object.values(P.ing||{}).some(v=>v>0),()=>0],
 mapa:[()=>'As letras no mapa são salas: T tesouro, F fogueira, S sino, $ loja, + altar. Entrar vale a pena, mas ninguém obriga.',()=>G.t0F>50&&!P.fight,()=>0],

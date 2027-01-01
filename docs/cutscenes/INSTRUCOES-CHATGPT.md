@@ -1,5 +1,7 @@
 # Cutscenes de Véu das Cinzas: instruções para o ChatGPT
 
+> **Antes das cenas:** se for mudar o visual do jogo, faça primeiro a direção de arte com `docs/arte/PROMPT-DIRECAO-DE-ARTE.md`. As cenas usam a capa como referência.
+
 São **14 ilustrações**: 5 da abertura, 5 lembranças (uma por guardião vencido) e 4 dos finais. O jogo já mostra as cenas, escreve as legendas, toca a música e move a câmera. Falta trocar os desenhos atuais, feitos em código, por ilustrações melhores.
 
 ## Como usar (Imaginisk)

@@ -10,6 +10,8 @@ Roguelike 3D de masmorra, fantasia sombria, câmera isométrica em perspectiva. 
 - `dist/web/`: mesma coisa em arquivos separados, para hospedar (GitHub Pages, por exemplo).
 - **Windows:** o zip pronto passa do limite de arquivo do GitHub, então não fica nesta pasta. Monte com `tools/desktop.py` (abaixo) ou use o zip entregue: extraia tudo e abra `Veu das Cinzas.exe`. F11 alterna a tela cheia.
 
+As teclas abaixo são as de fábrica. Em **Opções, Controles** dá para trocar para **WASD** ou mudar tecla por tecla. Controle de videogame também funciona: é só ligar e apertar um botão.
+
 | Ação | Teclado | Celular |
 |---|---|---|
 | Andar | setas | alavanca à esquerda |
@@ -77,8 +79,11 @@ VEU_NM=<pasta do resedit> python3 tools/desktop.py <pasta do win.zip> <saida>
 - `src/33-salas.js`: guardiões e inimigos novos, forma desperta, tenentes, duelo, ninho, emboscada, escolha e fonte.
 - `src/34-limiar.js`: o Limiar em 3D, porta, espelho, diário, forja, barraca.
 - `src/35-gente.js`: conversas de quem mora no Limiar e o menu inicial.
+- `src/30b-modelos.js`: baú e barril da Poly Haven, simplificados.
+- `src/36-refino.js`: teclas à escolha, controle, contragolpe, reações, avisos no chão, setas de ataque fora da tela, brilho, atiradores que procuram ângulo.
+- `docs/arte/PROMPT-DIRECAO-DE-ARTE.md`: mensagens prontas para pedir a direção de arte ao ChatGPT. `docs/cutscenes/`: o mesmo para as cenas.
 - `desktop/`: janela da versão para Windows.
-- `tests/`: `campanha.py` (campanha inteira, da primeira cela ao final), `campanha_bot.py` (robô que joga a campanha e mede tempo e quedas), `salas.py` (selos e salas alcançáveis), `keys.py` (controles e fluxo), `bot2.py` (joga a descida inteira), `andares.py` e `passagem.py` (conferem os andares gerados), `shot.py` (prints), `som.py` (mede volume e brilho da trilha), `historia.py` (abertura, guardião, finais e créditos), `combos.py` (196 combinações e 27 runas), `medir.py` e `resumo.py` (jogam sozinhos e medem dificuldade, itens e economia).
+- `tests/`: `campanha.py` (campanha inteira, da primeira cela ao final), `campanha_bot.py` (robô que joga a campanha e mede tempo e quedas), `salas.py` (selos e salas alcançáveis), `keys.py` (controles e fluxo), `refino.py` (WASD, troca de teclas, controle, contragolpe, reações, atiradores), `bot2.py` (joga a descida inteira), `andares.py` e `passagem.py` (conferem os andares gerados), `shot.py` (prints), `som.py` (mede volume e brilho da trilha), `historia.py` (abertura, guardião, finais e créditos), `combos.py` (196 combinações e 27 runas), `medir.py` e `resumo.py` (jogam sozinhos e medem dificuldade, itens e economia).
 - `docs/prints-limiar/`: prints reais desta etapa. `docs/prints-jogo/`: etapa anterior. `docs/prints-realistas/`, `docs/prints-bonecos/`, `docs/prints-andares/` e `docs/prints/`: etapas anteriores.
 
 Autores e licenças de tudo que veio de fora: `CREDITOS.md`.

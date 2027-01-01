@@ -10,6 +10,7 @@ Os mesmos créditos aparecem no menu inicial do jogo e depois de cada final.
 
 | O que | Autor | Licença |
 |---|---|---|
+| Modelos 3D Treasure Chest e Wine Barrel 01, simplificados | Poly Haven (polyhaven.com) | CC0 |
 | Instrumentos: VSCO 2 Community Edition (violoncelos, violinos, trompa, tuba, piano, tímpanos, bumbo) | Sam Gossner e Versilian Studios | CC0 |
 | Impact Sounds, RPG Audio, Interface Sounds, Casino Audio | Kenney (kenney.nl) | CC0 |
 | 80 CC0 RPG SFX, 80 CC0 creature SFX 1 e 2, 100 CC0 metal and wood SFX, 75 CC0 breaking/falling/hit SFX, 100 CC0 SFX #2, 30 CC0 SFX loops | rubberduck (opengameart.org) | CC0 |

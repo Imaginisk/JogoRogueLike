@@ -1,5 +1,17 @@
 # Progresso
 
+## Etapa 1.1: refino (branch `claude/quinta-potencia`, aguardando avaliação)
+
+- **Controles:** WASD ou setas, troca de qualquer tecla e controle de videogame com menus e vibração. As setas continuam sendo o padrão. Ctrl é recusado junto com W, N ou T, porque o navegador fecharia a aba.
+- **Contragolpe:** aparar ou esquivar por um triz faz o próximo acerto doer 1,9 vez. Aparar um tiro devolve o tiro.
+- **Reações:** fogo com gelo, fogo com veneno, sangramento com gelo e sangramento com veneno têm efeito próprio.
+- **Atiradores:** procuram outro ângulo quando há pilar ou pedra no caminho. Antes, em 20 posições bloqueadas, 7 ficavam presos por 20 s; agora, nenhum em 9.
+- **Leitura:** base escura e cor à escolha nos avisos de ataque, seta na borda quando o golpe vem de fora da tela, aro de luz sob o herói, opção de brilho.
+- **Modelos:** baú e barril da Poly Haven (CC0) no lugar dos antigos.
+- **Ingredientes:** o que está perto voa para a mão, mesmo atrás de uma pedra.
+- **Dificuldade:** não mudou de propósito. O robô que erra 85% das defesas terminou 5 de 8 descidas antes; durante o refino, terminou 11 de 15 (fora duas em que o robô travou). Classes e sementes não são todas as mesmas, e a amostra é pequena.
+- **Não testado:** controle físico (só simulado), placa de vídeo e celular reais, pessoa jogando.
+
 Última atualização: 31/12/2026. Etapa atual: **campanha completa com o Limiar (versão 1.0). Aguardando avaliação.** Branch: `lobby-e-campanha`, já em `main`.
 
 ## Nesta etapa: o Limiar e a campanha
@@ -142,8 +154,6 @@ Dano recebido por andar, em vidas cheias (últimas partidas automáticas que che
 
 - Pacotes do itch.io indicados: não foi possível baixar daqui. Quando os arquivos chegarem, dá para converter os GLB. Licenças vistas nas páginas: sigilsvault modular dungeon v10 (CC0), dark magic fx e magic projectiles (CC0, feitos para Godot), samgrady armas (CC-BY 4.0, exige crédito), dusk stronghold e dimtorch graveyard (uso livre, sem redistribuir os modelos soltos). Hellfire slash (Unity) sem licença visível.
 - Repositório `Imaginisk/veu-das-cinzas`: sem acesso nesta sessão. O histórico vai no pacote do projeto.
-- Inimigos à distância não procuram outro ângulo quando um pilar bloqueia o tiro.
-- Ingredientes fora de alcance em poucos andares.
 - Equipamento visível no corpo (elmo, peitoral, botas).
 
 ## Etapa anterior: tinta, andares e acampamento
