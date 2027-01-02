@@ -1,4 +1,6 @@
-# Véu das Cinzas
+# Véu das Cinzas: teste em pixel com luz HD-2D
+
+> Vertente de teste (`teste-pixel-hd2d`). O jogo original continua em `main`. Detalhes em `PROGRESSO.md`, prints em `docs/prints-pixel/`.
 
 Roguelike 3D de masmorra, fantasia sombria, câmera isométrica em perspectiva. Roda no navegador (computador e celular), em JavaScript com three.js, sem servidor e sem APIs pagas.
 

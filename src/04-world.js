@@ -215,7 +215,7 @@ function arcLine(a,b,col){const n=7,p=[];for(let i=0;i<=n;i++){const t=i/n,j=i&&
 function updFX(dt){for(let i=FX.length;i--;){const f=FX[i];f.t+=dt;if(f.t>=f.d){f.e();FX.splice(i,1)}else f.u(f.t/f.d)}}
 
 /* ---- som sintetizado ---- */
-let AC=null,mute=false,master;try{mute=localStorage.getItem('veu.mute')==='1'}catch(e){}
+let AC=null,mute=false,master;try{mute=localStorage.getItem('veupx.mute')==='1'}catch(e){}
 function audioOn(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=new(window.AudioContext||webkitAudioContext)();master=AC.createGain();master.gain.value=mute?0:.5;master.connect(AC.destination);
  const lp=AC.createBiquadFilter();lp.frequency.value=240;const g=AC.createGain();g.gain.value=.12;lp.connect(g).connect(master);for(const f of[55,55.4,82.5,110.7]){const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start()}const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.07;lg.gain.value=110;l.connect(lg).connect(lp.frequency);l.start()}catch(e){AC=null}}
 let nbuf;function sfx(n){if(!AC||mute)return;const t=AC.currentTime,N=(d,f,v,f2,q=1)=>{if(!nbuf){nbuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const c=nbuf.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}const s=AC.createBufferSource();s.buffer=nbuf;const b=AC.createBiquadFilter();b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(f2||f,t+d);const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b).connect(g).connect(master);s.start(t,rnd(.5),d)},

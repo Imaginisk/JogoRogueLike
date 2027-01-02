@@ -18,7 +18,7 @@ async def main():
         pg.on('pageerror',lambda e:print('ERR',e,(e.stack or '')[:700]));seen=set()
         def con(m):
             if m.type in('error','warning') and m.text[:70] not in seen and 'ReadPixels' not in m.text:seen.add(m.text[:70]);print('CON',m.text[:1600])
-        pg.on('console',con);await pg.add_init_script(INIT+f"try{{localStorage.setItem('veu.q','{q}')}}catch(e){{}}")
+        pg.on('console',con);await pg.add_init_script(INIT+f"try{{localStorage.setItem('veupx.q','{q}')}}catch(e){{}}")
         t=time.time();await pg.goto('file:///home/claude/veu-das-cinzas/dist/VeuDasCinzas.html',wait_until='load');await pg.wait_for_timeout(2500);await pg.evaluate(SIM)
         print('carregou',round(time.time()-t,1))
         for j in a:

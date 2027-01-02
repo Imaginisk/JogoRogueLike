@@ -1,8 +1,8 @@
 /* ===== FLUXO DA SALA, CÂMERA ISOMÉTRICA, DEFESA E CONTROLES ===== */
 const ISO={yaw:-PI*.75,pit:.80,fov:25,dist:27,min:17,max:38};
-function zoomBy(d){if(G.st!=='play')return;ISO.dist=G.dist=clamp(G.dist+d,ISO.min,ISO.max);try{localStorage.setItem('veu.cam',G.dist)}catch(e){}}
+function zoomBy(d){if(G.st!=='play')return;ISO.dist=G.dist=clamp(G.dist+d,ISO.min,ISO.max);try{localStorage.setItem('veupx.cam',G.dist)}catch(e){}}
 /* a roda do mouse muda a distância e a escolha fica guardada */
-{let v=0;try{v=+localStorage.getItem('veu.cam')}catch(e){}if(v>=ISO.min&&v<=ISO.max)ISO.dist=v;else if(matchMedia('(pointer:coarse)').matches)ISO.dist=23}
+{let v=0;try{v=+localStorage.getItem('veupx.cam')}catch(e){}if(v>=ISO.min&&v<=ISO.max)ISO.dist=v;else if(matchMedia('(pointer:coarse)').matches)ISO.dist=23}
 const TCH=matchMedia('(pointer:coarse)').matches;if(TCH)document.documentElement.classList.add('tch');
 if(TCH&&QAUTO)setQual('media');
 /* ---- defesa: escudo segura melhor; levantar a guarda na hora certa apara ---- */
@@ -44,10 +44,10 @@ let ccx=0,ccz=0,ccy=0,ccd=18;const snapCam=()=>{ccx=P.x;ccz=P.z;ccy=P.y;ccd=ISO.
 G.dist=ISO.dist;cam.near=.5;cam.far=90;
 updCam=function(dt,rdt){const por=innerWidth/innerHeight;
  if(G.st==='title'){const t=G.t;cam.fov=30;cam.updateProjectionMatrix();const a=ISO.yaw+Math.sin(t*.06)*.09,p=.5,D=por<1?20:19.5,x=por<1?.7:1.2,z=por<1?-3.4:-3.6;cam.position.set(x-Math.sin(a)*Math.cos(p)*D,1.3+Math.sin(p)*D,z-Math.cos(a)*Math.cos(p)*D);cam.lookAt(x+(por<1?0:-1.9),por<1?-.4:1.6,z+(por<1?0:1.9));return}
- if(G.st==='pick'){const t=G.t,s=(RACE[P.race]||{}).s||1,D=(por<1?9.5:5.4)*(.5+.5*s),a=P.yaw+.32+Math.sin(t*.4)*.3,sh=por<1?0:.62*D/5.4;cam.fov=28;cam.updateProjectionMatrix();cam.position.set(P.x+Math.sin(a)*D,P.y+1.55*s+.35,P.z+Math.cos(a)*D);cam.lookAt(P.x+Math.cos(a)*sh,P.y+(por<1?-.12:1.02)*s,P.z-Math.sin(a)*sh);return}
+ if(G.st==='pick'){const t=G.t,s=(RACE[P.race]||{}).s||1,D=por<1?13.5:8.8,a=P.yaw+.32+Math.sin(t*.4)*.3,sh=por<1?0:.62*D/5.4*.95;cam.fov=28;cam.updateProjectionMatrix();cam.position.set(P.x+Math.sin(a)*D,P.y+1.55*s+.35,P.z+Math.cos(a)*D);cam.lookAt(P.x+Math.cos(a)*sh,P.y+(por<1?-.12:1.02)*s,P.z-Math.sin(a)*sh);return}
  if(cam.fov!==ISO.fov){cam.fov=ISO.fov;cam.updateProjectionMatrix()}
- const L=G.lock;if(L&&(!alive(L)||hyp(L.x-P.x,L.z-P.z)>30))G.lock=null;G.yaw=ISO.yaw;const k=1-Math.exp(-rdt*7);let tx=P.x,tz=P.z;const F=G.boss||G.lock;if(F){tx=lerp(tx,F.x,.28);tz=lerp(tz,F.z,.28)}ccx=lerp(ccx,tx,k);ccz=lerp(ccz,tz,k);ccy=lerp(ccy,P.y,k);if(hyp(ccx-P.x,ccz-P.z)>18)snapCam();if(scene.fog&&W?.grid&&W.fd)scene.fog.density=W.fd*17/Math.max(17,ccd);
- const D0=G.dist*(por<.8?1.3:por<1.2?1.15:1)*(G.boss?1.08:1);ccd=lerp(ccd,D0,1-Math.exp(-rdt*3));G.shake=Math.max(0,G.shake-rdt*1.4);const s=reduced?0:G.shake*.3,cp=Math.cos(ISO.pit),sp=Math.sin(ISO.pit);cam.position.set(ccx-Math.sin(ISO.yaw)*cp*ccd+rnd(-s,s),ccy+1+sp*ccd+rnd(-s,s),ccz-Math.cos(ISO.yaw)*cp*ccd+rnd(-s,s));cam.lookAt(ccx,ccy+1,ccz);
+ const L=G.lock;if(L&&(!alive(L)||hyp(L.x-P.x,L.z-P.z)>30))G.lock=null;G.yaw=ISO.yaw;const k=1-Math.exp(-rdt*7);let tx=P.x,tz=P.z;const F=G.boss||G.lock;if(F){tx=lerp(tx,F.x,.34);tz=lerp(tz,F.z,.34)}ccx=lerp(ccx,tx,k);ccz=lerp(ccz,tz,k);ccy=lerp(ccy,P.y,k);if(hyp(ccx-P.x,ccz-P.z)>18)snapCam();if(scene.fog&&W?.grid&&W.fd)scene.fog.density=W.fd*17/Math.max(17,ccd);
+ const D0=G.dist*(por<.8?1.3:por<1.2?1.15:1)*(G.boss?1.14:1);ccd=lerp(ccd,D0,1-Math.exp(-rdt*3));G.shake=Math.max(0,G.shake-rdt*1.4);const s=reduced?0:G.shake*.3,cp=Math.cos(ISO.pit),sp=Math.sin(ISO.pit);G.cb=lerp(G.cb||0,G.boss?1.7:0,1-Math.exp(-rdt*3));cam.position.set(ccx-Math.sin(ISO.yaw)*cp*ccd+rnd(-s,s),ccy+1+G.cb+sp*ccd+rnd(-s,s),ccz-Math.cos(ISO.yaw)*cp*ccd+rnd(-s,s));cam.lookAt(ccx,ccy+1+G.cb,ccz);
  /* recorte em volta do herói quando algo passa na frente */_v.set(P.x,P.y+1,P.z).project(cam);UHOLE.value.set((_v.x*.5+.5)*RT.width,(_v.y*.5+.5)*RT.height,RT.height*3.1/ccd,1);UPV.value.set(0,0,_v2.set(P.x,P.y+1,P.z).applyMatrix4(cam.matrixWorldInverse).z*-1)};
 let shN=0;/* sombras: a do herói a cada quadro (ou alternado), as fixas mais espaçadas */
 function shadowBudget(){shN++;const lo=QUAL[QK].ps<2;plight.shadow.autoUpdate=false;PL[0].shadow.autoUpdate=false;sun.shadow.autoUpdate=false;if(shN<4||(lo?shN%3===0:shN%2===0))plight.shadow.needsUpdate=true;if(shN<4||shN%(lo?6:4)===1)PL[0].shadow.needsUpdate=true;if(shN<4||(lo?shN%3===1:shN%2===1))sun.shadow.needsUpdate=true}

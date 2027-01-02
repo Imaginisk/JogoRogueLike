@@ -3,7 +3,7 @@ import asyncio,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
 from playwright.async_api import async_playwright
 OUT=sys.argv[1];os.makedirs(OUT,exist_ok=True)
-INIT="window.requestAnimationFrame=f=>{window.__cb=f;return 1};try{localStorage.setItem('veu.q','alta')}catch(e){}"
+INIT="window.requestAnimationFrame=f=>{window.__cb=f;return 1};try{localStorage.setItem('veupx.q','alta')}catch(e){}"
 from pathlib import Path
 SIM=[l for l in Path(__file__).with_name('shot.py').read_text().split('SIM="""')[1].split('"""')][0]
 erros=[]

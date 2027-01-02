@@ -8,7 +8,7 @@ const _m=new T.Matrix4(),_q=new T.Quaternion(),_e=new T.Euler(),_v=new T.Vector3
 
 /* qualidade: escala de resolução, grama, sombra, amostras, raios */
 const QUAL={ultra:{n:'Ultra',pr:1.5,grass:1,sh:2048,ms:4,rays:1},alta:{n:'Alta',pr:1,grass:.75,sh:2048,ms:4,rays:1},media:{n:'Média',pr:.85,grass:.4,sh:1024,ms:2,rays:1},leve:{n:'Leve',pr:.65,grass:.12,sh:1024,ms:0,rays:0}};
-let QK='alta',QAUTO=true;try{const q=localStorage.getItem('veu.q');if(QUAL[q]){QK=q;QAUTO=false}}catch(e){}
+let QK='alta',QAUTO=true;try{const q=localStorage.getItem('veupx.q');if(QUAL[q]){QK=q;QAUTO=false}}catch(e){}
 const canvas=$('#gl');
 const ren=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
 ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.setPixelRatio(1);
@@ -100,7 +100,7 @@ function resize(){const q=QUAL[QK],w=Math.max(2,innerWidth),h=Math.max(2,innerHe
  RT=new T.WebGLRenderTarget(W2,H2,{...o,samples:q.ms});RT.depthTexture=new T.DepthTexture(W2,H2,T.UnsignedIntType);BL=[];let a=W2,b=H2;for(let i=0;i<6;i++){a=Math.max(2,a>>1);b=Math.max(2,b>>1);BL.push(new T.WebGLRenderTarget(a,b,{...o,depthBuffer:false}))}RAY=new T.WebGLRenderTarget(Math.max(2,W2>>2),Math.max(2,H2>>2),{...o,depthBuffer:false})}
 addEventListener('resize',resize);resize();
 const blk=new T.DataTexture(new Uint8Array(4),1,1);blk.needsUpdate=true;
-const pass=(m,t)=>{fsM.material=m;ren.setRenderTarget(t);ren.render(fsS,fsC)};
+let pass=(m,t)=>{fsM.material=m;ren.setRenderTarget(t);ren.render(fsS,fsC)};
 function renderAll(){const q=QUAL[QK];ren.setRenderTarget(RT);ren.render(scene,cam);const sm=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;
  let s=RT.texture,sw=RT.width,sh=RT.height;BL.forEach((b,i)=>{mDown.uniforms.t.value=s;mDown.uniforms.px.value.set(.5/sw*(i?1.4:1),.5/sh*(i?1.4:1)).multiplyScalar(i?1:1);mDown.uniforms.th.value=i?0:.95;pass(mDown,b);s=b.texture;sw=b.width;sh=b.height});
  /* sobe somando em alvos de volta: usa ping entre níveis */
@@ -109,7 +109,7 @@ function renderAll(){const q=QUAL[QK];ren.setRenderTarget(RT);ren.render(scene,c
  let ry=blk;if(q.rays){_v.copy(riftW).project(cam);const f=_v.z<1&&Math.abs(_v.x)<1.7&&Math.abs(_v.y)<1.9?clamp(1.8-Math.max(Math.abs(_v.x),Math.abs(_v.y)),0,1):0;if(f>0){mRay.uniforms.t.value=RT.texture;mRay.uniforms.d.value=RT.depthTexture;mRay.uniforms.s.value.set(_v.x*.5+.5,_v.y*.5+.5);mRay.uniforms.a.value=f*(typeof G!=='undefined'&&G.st!=='play'?.22:.6);pass(mRay,RAY);ry=RAY.texture}}
  const u=mFin.uniforms;u.t.value=RT.texture;u.bl.value=UPS[0].texture;u.ry.value=ry;u.d.value=RT.depthTexture;u.px.value.set(1/RT.width,1/RT.height);u.tm.value=UT.value%10;u.hurt.value=Math.max(0,u.hurt.value-.025);pass(mFin,null);ren.shadowMap.autoUpdate=sm}
 let UPS=[];
-function setQual(k,man){QK=k;if(man){QAUTO=false;try{localStorage.setItem('veu.q',k)}catch(e){}}const s=QUAL[k].sh;if(sun.shadow.mapSize.x!==s){sun.shadow.mapSize.set(s,s);sun.shadow.map?.dispose();sun.shadow.map=null}resize();if(typeof grassLOD==='function')grassLOD()}
+function setQual(k,man){QK=k;if(man){QAUTO=false;try{localStorage.setItem('veupx.q',k)}catch(e){}}const s=QUAL[k].sh;if(sun.shadow.mapSize.x!==s){sun.shadow.mapSize.set(s,s);sun.shadow.map?.dispose();sun.shadow.map=null}resize();if(typeof grassLOD==='function')grassLOD()}
 
 /* ---- texturas de efeito em canvas ---- */
 function tex(size,draw,rep){const c=document.createElement('canvas');c.width=c.height=size;draw(c.getContext('2d'),size);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;if(rep)t.repeat.set(rep,rep);return t}

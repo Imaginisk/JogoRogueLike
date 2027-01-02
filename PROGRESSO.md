@@ -1,5 +1,17 @@
 # Progresso
 
+## Teste em pixel com luz HD-2D (branch `teste-pixel-hd2d`, aguardando avaliação)
+
+Vertente separada, feita por cima do Refino 1.1. O jogo original não muda: a versão 1.0 está em `main` e em `versao-1.0-guardada`, e a 1.1 em `claude/quinta-potencia`. Os salvamentos deste teste usam outro nome (`veupx.`) e não se misturam.
+
+- **Sprites (`src/40-sprites.js`):** 14 classes, 14 raças, todos os inimigos, guardiões, aliados e moradores desenhados por código em plantas de 16x16 (arma e chapéu podem passar da borda). 22 quadros em três direções, com o perfil espelhado. Guardiões têm desenho próprio em 32x32, com pixel do mesmo tamanho: cabeça pequena, ombros enormes, pedra, musgo, pelo, ouro gasto e uma runa acesa. O espírito é o dos colossos e da realeza em ruína (referências pedidas: Shadow of the Colossus e Elden Ring), sem copiar chefe nenhum. Chifres, coroas, velas e armas passam da grade. Cada um tem uma aura de fogo de alma na própria cor, que cresce quando ele prepara um golpe e quando se enfurece, e apaga quando cai. O rosto volta em cinco estágios, como no original.
+- **Corpo no mundo (`src/41-corpo-pixel.js`):** cada sprite tem relevo por pixel, recebe a luz das tochas e projeta a própria sombra. Os retratos das conversas e do diário saem do mesmo desenho.
+- **Luz HD-2D (`src/42-hd2d.js`):** textura do cenário em pixel do mesmo tamanho dos sprites, desfoque de lente, brilho, feixes de luz, sombra fria com luz quente e câmera mais baixa. Lente e feixes podem ser desligados em Opções, Vídeo.
+- **Itens (`src/43-itens-pixel.js`):** 79 ícones de 16x16 (armas e variantes, peças, poções, comida, materiais e ouro), no menu e no chão.
+- **O que não mudou:** regras, combate, campanha, mapas, sons e a dificuldade. O cenário continua 3D. A capa e as cenas da história continuam no traço de tinta.
+- **Testado:** `keys.py`, `campanha.py`, `historia.py`, `refino.py` e `combos.py` (196 combinações) passam; dois robôs terminaram a campanha inteira (11 e 12 descidas) numa montagem de minutos antes, com as mesmas regras e sem a última arte dos guardiões.
+- **Não testado:** o `.exe` num Windows de verdade, placa de vídeo e celular reais, pessoa jogando.
+
 ## Etapa 1.1: refino (branch `claude/quinta-potencia`, aguardando avaliação)
 
 - **Controles:** WASD ou setas, troca de qualquer tecla e controle de videogame com menus e vibração. As setas continuam sendo o padrão. Ctrl é recusado junto com W, N ou T, porque o navegador fecharia a aba.

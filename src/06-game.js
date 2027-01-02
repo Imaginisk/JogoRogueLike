@@ -47,7 +47,7 @@ function bossDead(e){G.boss=null;for(const q of En)if(q.minion&&alive(q))killE(q
  later(1.5,()=>addIt({x,z,r:2.7,k:'portal',l:G.floor%5===4?'Encarar a porta':'Descer mais um andar',f(o){if(G.floor%5===4)return UI.ending();UI.boons('Andar vencido','O Véu devolve algo que você perdeu. Escolha uma habilidade.',()=>{startFloor(G.floor+1,Math.floor(Math.random()*1e9));UI.close()})}}))}
 
 /* ---- salvar ---- */
-const SK='veu.save';
+const SK='veupx.save';
 function save(){try{const{rig,has:h,m,A,wp,tgt,dash,sk,proc,...s}=P;s.buffs=[];s.aff=null;localStorage.setItem(SK,JSON.stringify({v:1,floor:G.floor,seed:G.seed,P:s}))}catch(e){}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem(SK));return s&&s.v===1&&CLS[s.P?.cls]?s:null}catch(e){return null}}
 function clearSave(){try{localStorage.removeItem(SK)}catch(e){}}

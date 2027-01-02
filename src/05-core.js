@@ -2,8 +2,8 @@
 let P=null,G={st:'title',t:0,slow:0,hitstop:0,shake:0,yaw:PI,pit:.36,dist:6.4,man:9,lock:null,pause:0};
 let En=[],Al=[],Pr=[],Zn=[],It=[],Lt=[],Later=[],Orb=null;
 const later=(t,f)=>Later.push({t,f});
-const META=(()=>{try{return JSON.parse(localStorage.getItem('veu.meta'))||{}}catch(e){return{}}})();META.eco||(META.eco=[]);META.runs|=0;META.best|=0;
-const saveMeta=()=>{try{localStorage.setItem('veu.meta',JSON.stringify(META))}catch(e){}};
+const META=(()=>{try{return JSON.parse(localStorage.getItem('veupx.meta'))||{}}catch(e){return{}}})();META.eco||(META.eco=[]);META.runs|=0;META.best|=0;
+const saveMeta=()=>{try{localStorage.setItem('veupx.meta',JSON.stringify(META))}catch(e){}};
 
 /* ---- itens ---- */
 let uid=Date.now()%1e6;

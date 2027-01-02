@@ -32,7 +32,7 @@ const HUD={ask:null,dirty:1,f:0,
   const B=$('#boss');B.classList.toggle('hide',!G.boss);$('#obj').style.visibility=G.boss?'hidden':'';if(G.boss){const h=B.querySelector('h3');if(h.textContent!==G.boss.n)h.textContent=G.boss.n;sc(B.querySelector('.v'),G.boss.hp/G.boss.hpM);sc(B.querySelector('.lag'),G.boss.hp/G.boss.hpM);sc(B.querySelector('.ps i'),G.boss.po/G.boss.poM)}
   const a=$('#ask'),k=this.ask;a.classList.toggle('hide',!k||p.st==='dead');if(k&&a.dataset.l!==k.l){a.dataset.l=k.l;a.innerHTML=`<kbd>${nomeK('E')}</kbd> `+k.l}}};
 $('#ask').onclick=()=>interact();
-const muteI=()=>{const b=$('#mMute svg');if(b)b.outerHTML=icon(mute?'volume-x':'volume-2')};function toggleMute(){mute=!mute;if(master)master.gain.value=mute?0:.5;try{localStorage.setItem('veu.mute',mute?'1':'0')}catch(e){}muteI()}HUD.build();
+const muteI=()=>{const b=$('#mMute svg');if(b)b.outerHTML=icon(mute?'volume-x':'volume-2')};function toggleMute(){mute=!mute;if(master)master.gain.value=mute?0:.5;try{localStorage.setItem('veupx.mute',mute?'1':'0')}catch(e){}muteI()}HUD.build();
 
 /* ---- janelas ---- */
 const mo=$('#modal'),bx=$('#modal .box');let ACT=[];const A=f=>{ACT.push(f);return`data-a="${ACT.length-1}"`};
