@@ -1,0 +1,14 @@
+/* ===== GUARDIÕES DAS FOLHAS: as criaturas desenhadas pelo autor entram no sorteio de cada andar, e aparecem primeiro ===== */
+const novo=(b,id,n,w,o)=>{const B=CHEFE[b];return{...B,id:'f_'+id,n,w,sk:'',look:'v2',v2:{folha:id,cl:{id,type:'sword',armor:'fur',color:'#5a5a5a'},kind:'boss'},food:undefined,...o}};
+const CHEFE3={
+cripta:[novo('cripta','orc','Gorm, o Chaveiro','martelo',{hp:310,spd:2.7,atk:['bSlam','bSwing','bCharge'],p2:['bRing','bLeap'],say:'“A chave? A chave sou eu.”'})],
+brejo:[novo('brejo','musgo','Velho Musgo, o Que Carrega','martelo',{hp:345,spd:2.4,atk:['bSlam','bSwing','bRain'],p2:['bCall','bEco'],say:'“Cresceu mato em cima de mim. Deixa estar.”'}),novo('brejo','tentaculo','A Boca do Charco','foice',{hp:320,spd:3,atk:['bSwing','bSpin','bLeap'],p2:['bCall','bRain'],say:'O charco abre um olho. Depois, todos os dentes.'})],
+luar:[novo('luar','asas','Serafa, a Viúva da Lua','cajado',{hp:320,spd:3.3,atk:['bLeque','bTele','bSwing'],p2:['bRain','bRing'],say:'“Enterrei as asas dele com ele. As minhas ficaram.”'}),novo('luar','caveira','Ossada, a Fera da Vala','foice',{hp:360,spd:3.4,atk:['bSwing','bSlam','bCharge'],p2:['bSpin','bLeap'],say:'Ela fareja. Não sente nada. Vem assim mesmo.'})],
+ermo:[novo('ermo','lagarto','Brasa-Velha, o Último Cerco','martelo',{hp:390,spd:3,atk:['bSlam','bSpin','bCharge'],p2:['bChuva','bRing'],say:'O cerco acabou há cem anos. Ninguém avisou o fogo.'}),novo('ermo','cabeca','Medula, a Cabeça que Vê','foice',{hp:350,spd:3.8,atk:['bCharge','bLeque','bSwing'],p2:['bSpin','bRain'],say:'Vinte olhos. Todos lembram de você.'})],
+corte:[novo('corte','olhos','O Conselho dos Olhos','cajado',{hp:410,spd:3,atk:['bLeque','bSalva','bSwing'],p2:['bRing','bChuva'],say:'“Votamos. Foi unânime.”'})]};
+Object.assign(AURA,{orc:[0xff7a24,0xffd070],musgo:[0x4ae0d0,0xd0fff4],tentaculo:[0xff5a2a,0xffd090],asas:[0x8a9aff,0xe8ecff],caveira:[0xb0f03a,0xf4ffb0],lagarto:[0xff5a14,0xffe070],cabeca:[0xff3a70,0xffc0e0],olhos:[0xc040ff,0xf4c8ff]});
+/* quem você viu menos vezes vem antes; as folhas do autor abrem a fila */
+{const cd=chefeDe;chefeDe=function(bio,seed){const L=CHEFE3[bio];if(!L)return cd(bio,seed);const c=CP(),T0=[...L,CHEFE[bio],...(CHEFE2[bio]?[CHEFE2[bio]]:[])],cv=c?.cv||{},vis=c?(c.vis||(c.vis={})):{},m=Math.min(...T0.map(d=>vis[d.id]||0)),Q=T0.filter(d=>(vis[d.id]||0)===m),prim=Q.filter(d=>L.includes(d)),pool=prim.length?prim:Q,D=pool[Math.floor(RNG(seed+31)()*pool.length)];
+ /* o resto da regra (forma desperta, registro) continua com o sorteio antigo */const a=CHEFE[bio],b=CHEFE2[bio];CHEFE[bio]=D;CHEFE2[bio]=undefined;try{const r=cd(bio,seed);vis[D.id]=(vis[D.id]||0)+1;if(c)saveMeta();return r}finally{CHEFE[bio]=a;if(b)CHEFE2[bio]=b;else delete CHEFE2[bio]}}}
+/* o médico de bico e seu lampião */
+ENE.cov={...ENE.cov,w:'espada',v2:{...ENE.cov.v2,folha:'bico'}};
