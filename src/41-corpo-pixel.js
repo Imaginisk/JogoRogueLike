@@ -75,12 +75,12 @@ function pxVista(r,c){const px=r.px;if(px.dirty||r.fire&&r.fire.visible!==px.toc
 const PXAN={slR:'sl',slL:'sl',punch:'sl',punchL:'sl',over:'ov',thr:'th',cast:'ca',lute:'ca',roar:'ca',bow:'bo',xbow:'bo'};
 {const a0=animate;animate=function(r,dt,a){const px=r.px;if(!px)return r.g&&!r.ms?.length&&!Object.keys(r.j||{}).length?void 0:a0(r,dt,a);
  const t=r.ph+=dt*(a.sp>.3?a.sp*1.75:1),F=SPR.FI,U=px.U,R=U.uR.value;let f=Math.sin(t*2.6)>.1?F.par:F.par2,rot=0,lift=0,piv=8;
- if(a.sp>.3)f=F.an0+(Math.floor(t/1.25)&3);
+ const gig=px.S?.b32;if(gig)f=[F.par,F.id1,F.id2,F.id3][Math.floor(t*1.9)&3];if(a.sp>.3){if(gig){const k=Math.floor(t/1.05)%6;f=F.wk0+k;if(k!==px.pk&&k%3===0&&r.g.visible&&G.st==='play'){spark(r.g.position.x,r.g.position.y+.1,r.g.position.z,7,0x9a8a78,{sp:2.6,up:1.2,l:.5,sz:.07});G.shake=Math.max(G.shake,.10)}px.pk=k}else f=F.an0+(Math.floor(t/1.25)&3)}
  if(a.m==='atk'){const k=PXAN[a.an]||(a.an==='guard'?'gu':a.an==='drink'?'dr':'sl'),q=a.p<a.wf?0:a.p<a.wf+(1-a.wf)*.42?1:2;if(k==='gu'||k==='dr')f=F[k];else if(k==='sl')f=F['sl'+(a.an==='slL'&&q?3-q:q)];else f=F[k+(q?1:0)]}
  else if(a.m==='roll'){f=F.ti;rot=Math.floor(a.p*8+.01)*PI/4;lift=Math.sin(Math.min(1,a.p)*PI)*3}
- else if(a.m==='hurt')f=F.hu;else if(a.m==='stun'||a.m==='tired')f=F.ti;else if(a.m==='sit')f=F.si;
- if(a.m==='die'){px.dt=(px.dt||0)+dt;f=F.hu;rot=-Math.min(3,Math.floor(px.dt/.09))*PI/6;piv=3;lift=rot<-1?1:0;if(px.S.big){piv=6;lift*=2}}else px.dt=0;
- if(r.kind!=='hum'&&a.m==='idle'&&a.sp<=.3)f=F.par;if(px.S?.float)lift+=3+Math.round(Math.sin(t*1.6)*1.4);
+ else if(a.m==='hurt')f=(Math.floor(UT.value*9)&1)?F.h2:F.hu;else if(a.m==='stun'||a.m==='tired')f=F.ti;else if(a.m==='sit')f=F.si;
+ if(a.m==='die'){px.dt=(px.dt||0)+dt;const k=px.S?.big?.19:.10,q=Math.floor(px.dt/k);f=F.de0+Math.min(5,q);rot=0;lift=0}else px.dt=0;
+ if(r.kind!=='hum'&&!gig&&a.m==='idle'&&a.sp<=.3)f=F.par;if(px.S?.float)lift+=3+Math.round(Math.sin(t*1.6)*1.4);
  if(px.au){const e=px.ent,F0=px.au.material.uniforms.fo,al=e.dead||e.gone?0:(e.enr?1.45:1)*(e.act&&!e.act.did?1.22:1)*(e.asleep?.45:1);F0.value+=(al-F0.value)*Math.min(1,dt*5);px.au.visible=F0.value>.05}
  px.fr=f;px.rot=rot;R.y=piv*(px.S?.big&&a.m!=='die'?2:1);R.z=lift;
  if(r===P?.rig)U.uX.value.z=P.hid?1:0;if(r.spin.rotation.x)r.spin.rotation.x=0}}
@@ -114,3 +114,5 @@ retrato=function(id,mk,pose){const r=mk(),S={...r.px.S,big:1,torch:0,w:null};S.s
 document.head.insertAdjacentHTML('beforeend','<style>.bust{image-rendering:pixelated}</style>');
 /* no acampamento, o herói senta um passo ao lado do tripé */
 {const c0=campDraw;campDraw=function(...a){if(G.st==='camp'){P.x=-.36;P.z=.1}return c0(...a)}}
+/* o destroço fica no lugar e se desfaz em pontos, em vez de afundar no chão */
+{const ue=updE;updE=function(e,dt){const px=e.rig?.px,d=e.dead&&px,y=d?e.rig.g.position.y:0;ue(e,dt);if(d&&!e.gone){e.rig.g.position.y=y;if(e.t>(e.boss?2.5:2.1))px.U.uX.value.z=1;if(px.bl)px.bl.visible=e.t<1.4}}}
